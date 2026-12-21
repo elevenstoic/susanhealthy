@@ -1,13 +1,13 @@
 /*
- * Upsell page: a real 10-minute window. The deadline is stored once per
+ * Upsell page (the last page of the funnel): a real 5-minute window. The deadline is stored once per
  * browser, so reloading does not restart it, and when it runs out the offer
  * is actually removed from the page.
  */
 (function () {
   "use strict";
   var cfg = window.SUSAN_CONFIG || {};
-  var KEY = "susan_upsell_deadline";
-  var WINDOW_MS = 10 * 60 * 1000;
+  var KEY = "susan_upsell_deadline_5m";
+  var WINDOW_MS = 5 * 60 * 1000;
 
   var deadline = 0;
   try { deadline = parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) {}
@@ -36,11 +36,18 @@
   }
   tick();
 
-  // decline link
+  // decline link: this is the last page, so "No thanks" just closes the offer here
   var decline = document.querySelector("[data-decline]");
+  var declined = document.querySelector("[data-offer-declined]");
   if (decline) {
-    if (cfg.WHOP_UPSELL_DECLINE_URL && cfg.WHOP_UPSELL_DECLINE_URL.indexOf("REPLACE") === -1) decline.setAttribute("href", cfg.WHOP_UPSELL_DECLINE_URL);
-    decline.addEventListener("click", function () { if (window.SusanAnalytics) window.SusanAnalytics.track("upsell_decline"); });
+    decline.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (window.SusanAnalytics) window.SusanAnalytics.track("upsell_decline");
+      if (offer) offer.hidden = true;
+      if (declined) declined.hidden = false;
+      if (sticky) sticky.remove();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   }
 
   // review mail link

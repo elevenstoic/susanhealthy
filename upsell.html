@@ -38,15 +38,15 @@
       <section class="up-card up-confirm" aria-labelledby="confirm-title">
         <span class="up-confirm__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
         <h1 id="confirm-title">Your order is confirmed</h1>
-        <p>We have sent your access link to <strong>your email</strong>. Check your inbox (and spam) in a minute.</p>
-        <p class="up-confirm__small">No email? <a href="https://whop.com/" rel="noopener">Open your Whop library here</a></p>
+        <p>We've sent your download link to <strong>your email</strong>. Check your inbox (and spam) in a minute.</p>
+        <p class="up-confirm__small">No email? <a href="https://whop.com/" rel="noopener" data-download-link>Download your cookbook here</a></p>
       </section>
 
       <section class="up-card up-offer" id="offer" aria-labelledby="offer-title" data-offer>
         <div class="up-timer" role="timer" aria-live="off">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>
           <span>This offer disappears in</span>
-          <strong data-offer-timer>10:00</strong>
+          <strong data-offer-timer>05:00</strong>
         </div>
 
         <p class="up-wait">Wait! Only on this page</p>
@@ -88,9 +88,14 @@
           </div>
 
           <a class="btn btn--primary btn--block up-cta" href="#" data-cta="upsell_accept" data-href-key="WHOP_UPSELL_URL">Get the 30-Day Plan <span class="btn__arrow" aria-hidden="true">→</span></a>
-          <a class="up-decline" href="thank-you.html" data-decline>No thanks, I will plan my own month.</a>
+          <a class="up-decline" href="#main" data-decline>No thanks, I will plan my own month.</a>
           <p class="up-note">This price is only shown right after your order.</p>
         </div>
+      </section>
+
+      <section class="up-card up-expired" data-offer-declined hidden>
+        <h2>You're all set</h2>
+        <p>No problem. Your Recipe Book is waiting in your inbox, and you can download it anytime with the link above.</p>
       </section>
 
       <section class="up-card up-expired" data-offer-expired hidden>
