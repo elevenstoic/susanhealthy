@@ -69,4 +69,51 @@
       if (btn) btn.tabIndex = show ? 0 : -1;
     }).observe(mainCta);
   }
+
+  // "Yes" buttons: open Whop's checkout right here on the page (no redirect to whop.com).
+  // If Whop cannot load, the button falls back to its normal link.
+  var pay = document.querySelector("[data-up-pay]");
+  var payHandle = null, payLoader = null;
+  var A = window.SusanAnalytics || { isConfigured: function (v) { return !!v; }, track: function () {} };
+  function loadWhop() {
+    if (window.WhopElements) return Promise.resolve();
+    if (payLoader) return payLoader;
+    payLoader = new Promise(function (resolve, reject) {
+      var sc = document.createElement("script");
+      sc.src = "https://cdn.whop.com/elements/amber/elements.js";
+      sc.onload = function () { window.WhopElements ? resolve() : reject(new Error("WhopElements missing")); };
+      sc.onerror = function () { reject(new Error("Whop script blocked")); };
+      document.head.appendChild(sc);
+    });
+    return payLoader;
+  }
+  function closePay() {
+    if (!pay) return;
+    pay.hidden = true;
+    document.body.classList.remove("up-pay-open");
+  }
+  function openPay(e, link) {
+    if (!pay || !A.isConfigured(cfg.WHOP_PLAN_UPSELL)) return;
+    e.preventDefault();
+    pay.hidden = false;
+    document.body.classList.add("up-pay-open");
+    if (payHandle) return;
+    loadWhop().then(function () {
+      payHandle = window.WhopElements().checkout.create({
+        plan: cfg.WHOP_PLAN_UPSELL.trim(),
+        locale: "en",
+        metadata: { source: "upsell_page" },
+        onComplete: function () {
+          A.track("upsell_complete");
+          setTimeout(function () { window.location.assign("thank-you.html"); }, 600);
+        }
+      });
+      payHandle.create("checkout").mount("#up-whop-checkout");
+    }).catch(function () { closePay(); window.location.assign(link.href); });
+  }
+  document.querySelectorAll('[data-href-key="WHOP_UPSELL_URL"]').forEach(function (link) {
+    link.addEventListener("click", function (e) { openPay(e, link); });
+  });
+  document.querySelectorAll("[data-up-pay-close]").forEach(function (el) { el.addEventListener("click", closePay); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePay(); });
 })();
