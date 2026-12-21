@@ -958,3 +958,9 @@ html { scroll-padding-top: 130px; }
 }
 .flip__real { border-radius: 16px; object-fit: cover; image-rendering: auto; }
 .flip__page:not(.is-current) { filter: brightness(calc(1 - var(--ad) * 0.05)) saturate(0.95); }
+/* shine sweep when a page becomes the current one */
+.flip__shine { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 2; }
+.flip__shine::before { content: ""; position: absolute; top: -10%; bottom: -10%; left: -60%; width: 45%; transform: skewX(-18deg); background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent); opacity: 0; }
+.flip__page.is-shine .flip__shine::before { animation: flipShine 0.9s ease-out 0.25s both; }
+@keyframes flipShine { 0% { left: -60%; opacity: 1; } 100% { left: 130%; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .flip__page.is-shine .flip__shine::before { animation: none; } }

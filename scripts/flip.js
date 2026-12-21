@@ -14,6 +14,7 @@
     var prev = flip.querySelector("[data-flip-prev]");
     var next = flip.querySelector("[data-flip-next]");
     var current = 0;
+    var rendered = false;
 
     pages.forEach(function (page, i) {
       var real = page.querySelector(".flip__real");
@@ -37,10 +38,17 @@
         if (d < -pages.length / 2) d += pages.length;
         page.style.setProperty("--d", d);
         page.style.setProperty("--ad", Math.abs(d));
+        var wasCurrent = page.classList.contains("is-current");
         page.classList.toggle("is-current", d === 0);
+        if (d === 0 && !wasCurrent && rendered) {
+          page.classList.remove("is-shine");
+          void page.offsetWidth;
+          page.classList.add("is-shine");
+        }
         page.classList.toggle("is-far", Math.abs(d) > 2);
         page.setAttribute("aria-hidden", d === 0 ? "false" : "true");
       });
+      rendered = true;
       var p = pages[current];
       if (caption) caption.textContent = p.getAttribute("data-caption") || "";
       var fc = p.querySelector("figcaption");
