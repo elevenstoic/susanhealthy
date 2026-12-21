@@ -10,7 +10,7 @@
 
   var cfg = window.SUSAN_CONFIG || {};
   var A = window.SusanAnalytics || { isConfigured: function () { return false; }, withUtms: function (u) { return u; }, track: function () {}, utms: {} };
-  var BOOK = 14.99, BUMP = 7.99, XMAS = 9.00;
+  var BOOK = 14.99, BUMP = 7.00, XMAS = 9.00;
 
   var bump = document.querySelector('[data-bump="sweet"]');
   var xmas = document.querySelector('[data-bump="xmas"]');

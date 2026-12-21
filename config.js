@@ -10,13 +10,13 @@ window.SUSAN_CONFIG = {
   // Whop plan IDs (account biz_FTpair4WoTMPYA, "Susan's Healthy World")
   WHOP_ACCOUNT_ID: "biz_FTpair4WoTMPYA",
   WHOP_PLAN_BOOK: "plan_Vky3OkDV8t6xM",   // $14.99 (strike-through $29.99)
-  WHOP_PLAN_BUMP: "plan_T9aoDNOgkjppB",   // $7.99 Sweet Without the Bloat (strike-through $15.99)
-  WHOP_PLAN_BUNDLE: "plan_r3McBec0WMxMR", // $22.98 Book + Bump bundle (strike-through $45.98), used when bump is ticked
+  WHOP_PLAN_BUMP: "plan_T9aoDNOgkjppB",   // $7 Sweet Without the Bloat (strike-through $15.99)
+  WHOP_PLAN_BUNDLE: "plan_r3McBec0WMxMR", // $21.99 Book + Sweet bundle, used when bump is ticked
   // Second bump: Christmas Without the Bloat (+$9, regular $19). The checkbox stays hidden until
   // BOTH combo plans below are filled in, and it disappears on its own after XMAS_BUMP_END_ISO.
   WHOP_PLAN_XMAS: "plan_jmtCYpSajXH8H",        // $9 Christmas Without the Bloat
   WHOP_PLAN_BUNDLE_XMAS: "plan_Jwohbem5et1tD", // $23.99 Book + Christmas (config ch_szmU5uSJTsy74qW -> upsell.html)
-  WHOP_PLAN_BUNDLE_ALL: "plan_2RW736gxg3W96",  // $31.98 Book + Sweet + Christmas (config ch_3NEativmAlbKYvH -> upsell.html)
+  WHOP_PLAN_BUNDLE_ALL: "plan_2RW736gxg3W96",  // $30.99 Book + Sweet + Christmas (config ch_3NEativmAlbKYvH -> upsell.html)
   XMAS_BUMP_END_ISO: "2026-12-25T23:59:59-05:00",
   WHOP_PLAN_UPSELL: "plan_hE6uNHoWmd6FO", // $39.99 30-Day Meal Plan (strike-through $79.99)
   CHECKOUT_RETURN_URL: "upsell.html",     // where buyers land after paying (relative or full https URL)
