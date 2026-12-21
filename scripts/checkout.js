@@ -77,10 +77,21 @@
     var withBump = sweetOn(), withXmas = xmasOn();
     // One combined plan per selection (Whop refuses multi-plan carts in the embed).
     var key = withBump && withXmas ? "WHOP_PLAN_BUNDLE_ALL" : withXmas ? "WHOP_PLAN_BUNDLE_XMAS" : withBump ? "WHOP_PLAN_BUNDLE" : "WHOP_PLAN_BOOK";
+    // Prefer the matching Whop checkout configuration: it carries redirect_url = upsell.html,
+    // so even a buyer whom Whop moves to whop.com (e.g. to sign in) still lands on the upsell.
+    var cfgKey = { WHOP_PLAN_BOOK: "WHOP_CHECKOUT_CONFIG_BOOK", WHOP_PLAN_BUNDLE: "WHOP_CHECKOUT_CONFIG_BUNDLE", WHOP_PLAN_BUNDLE_XMAS: "WHOP_CHECKOUT_CONFIG_BUNDLE_XMAS", WHOP_PLAN_BUNDLE_ALL: "WHOP_CHECKOUT_CONFIG_BUNDLE_ALL" }[key];
     var purchase;
-    if (A.isConfigured(cfg[key])) purchase = { plan: cfg[key].trim() };
+    if (A.isConfigured(cfg[key]) && A.isConfigured(cfg[cfgKey])) purchase = { checkoutConfiguration: cfg[cfgKey].trim() };
+    else if (A.isConfigured(cfg[key])) purchase = { plan: cfg[key].trim() };
     else if (withBump && !withXmas && A.isConfigured(cfg.WHOP_PLAN_BUMP)) purchase = { items: [{ plan: cfg.WHOP_PLAN_BOOK.trim() }, { plan: cfg.WHOP_PLAN_BUMP.trim() }] };
     else purchase = { plan: cfg.WHOP_PLAN_BOOK.trim() };
+
+    // Where every buyer goes next: the one-time upsell, with the visit's UTMs carried over.
+    var next;
+    try {
+      next = new URL(cfg.CHECKOUT_RETURN_URL || "upsell.html", window.location.href);
+      new URLSearchParams(window.location.search).forEach(function (v, k) { if (!next.searchParams.has(k)) next.searchParams.set(k, v); });
+    } catch (e) { next = null; }
 
     loadWhop().then(function () {
       if (handle) { try { handle.destroy(); } catch (e) {} handle = null; }
@@ -88,26 +99,23 @@
       var opts = {
         plan: purchase.plan,
         items: purchase.items,
+        checkoutConfiguration: purchase.checkoutConfiguration,
         attribution: attribution(),
         metadata: { bump: [withBump ? "sweet_without_the_bloat" : "", withXmas ? "christmas_without_the_bloat" : ""].filter(Boolean).join("+") || "none" },
         locale: "en",
-        onComplete: function () {
+        onComplete: function (payload) {
           A.track("checkout_complete");
-          // Send every buyer to the one-time upsell (UTMs carried over).
-          setTimeout(function () {
-            try {
-              var next = new URL(cfg.CHECKOUT_RETURN_URL || "upsell.html", window.location.href);
-              new URLSearchParams(window.location.search).forEach(function (v, k) { if (!next.searchParams.has(k)) next.searchParams.set(k, v); });
-              window.location.assign(next.toString());
-            } catch (e) { window.location.assign("upsell.html"); }
-          }, 600);
+          // Go to the upsell right away (Whop also redirects to returnUrl; whichever is first wins).
+          var url = next ? new URL(next.toString()) : null;
+          if (url && payload && payload.paymentId) url.searchParams.set("payment", payload.paymentId);
+          var dest = url ? url.toString() : "upsell.html";
+          try { (window.top || window).location.assign(dest); } catch (e) { window.location.assign(dest); }
         }
       };
       if (!opts.plan) delete opts.plan;
       if (!opts.items) delete opts.items;
-      if (A.isConfigured(cfg.CHECKOUT_RETURN_URL)) {
-        try { opts.returnUrl = new URL(cfg.CHECKOUT_RETURN_URL, window.location.href).toString(); } catch (e) {}
-      }
+      if (!opts.checkoutConfiguration) delete opts.checkoutConfiguration;
+      if (next) opts.returnUrl = next.toString();
       handle = window.WhopElements().checkout.create(opts);
       handle.create("checkout").mount("#whop-checkout");
     }).catch(function (err) { showFallback(err && err.message); });

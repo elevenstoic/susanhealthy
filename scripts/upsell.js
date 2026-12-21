@@ -6,6 +6,10 @@
 (function () {
   "use strict";
   var cfg = window.SUSAN_CONFIG || {};
+  // Whop sends buyers back here with ?status= after an off-site payment step. Only a
+  // succeeded (or absent) status is a real order; anything else goes back to the checkout.
+  var st = new URLSearchParams(window.location.search).get("status");
+  if (st && st !== "succeeded") { window.location.replace("checkout.html"); return; }
   var KEY = "susan_upsell_deadline_7m";
   var WINDOW_MS = 7 * 60 * 1000;
 
@@ -99,15 +103,23 @@
     document.body.classList.add("up-pay-open");
     if (payHandle) return;
     loadWhop().then(function () {
-      payHandle = window.WhopElements().checkout.create({
-        plan: cfg.WHOP_PLAN_UPSELL.trim(),
+      var upCfg = /^ch_/.test((cfg.WHOP_UPSELL_URL || "").split("/checkout/")[1] || "") ? cfg.WHOP_UPSELL_URL.split("/checkout/")[1].replace(/\/.*$/, "") : "";
+      var thanks = new URL("thank-you.html", window.location.href).toString();
+      var upOpts = {
+        // The upsell checkout configuration redirects to thank-you.html even if Whop leaves the page.
+        checkoutConfiguration: upCfg || undefined,
+        plan: upCfg ? undefined : cfg.WHOP_PLAN_UPSELL.trim(),
+        returnUrl: thanks,
         locale: "en",
         metadata: { source: "upsell_page" },
         onComplete: function () {
           A.track("upsell_complete");
-          setTimeout(function () { window.location.assign("thank-you.html"); }, 600);
+          window.location.assign(thanks);
         }
-      });
+      };
+      if (!upOpts.checkoutConfiguration) delete upOpts.checkoutConfiguration;
+      if (!upOpts.plan) delete upOpts.plan;
+      payHandle = window.WhopElements().checkout.create(upOpts);
       payHandle.create("checkout").mount("#up-whop-checkout");
     }).catch(function () { closePay(); window.location.assign(link.href); });
   }

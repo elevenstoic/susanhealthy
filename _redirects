@@ -1,2 +1,9 @@
 # Apple Pay / Google Pay domain verification for Whop Elements (proxied from Whop)
 /.well-known/apple-developer-merchantid-domain-association  https://whop.com/.well-known/apple-platform-integrator/apple-developer-merchantid-domain-association  200!
+
+# Beehiiv used to live on this domain; old newsletter links (unsubscribe, posts, signup) now go to susanshealthyworld.com
+/subscribe    https://susanshealthyworld.com/subscribe    302
+/subscribe/*  https://susanshealthyworld.com/subscribe/:splat  302
+/p/*          https://susanshealthyworld.com/p/:splat  302
+/thanks       https://susanshealthyworld.com/thanks  302
+/free         https://susanshealthyworld.com/?utm_source=susanhealthy.com&utm_medium=shortlink&utm_campaign=free_book  302

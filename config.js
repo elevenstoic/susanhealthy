@@ -25,6 +25,8 @@ window.SUSAN_CONFIG = {
   WHOP_CHECKOUT_URL: "https://whop.com/checkout/ch_VirdGqrApKPow4X/", // book, redirects to susanhealthy.com/upsell.html after purchase
   WHOP_CHECKOUT_CONFIG_BOOK: "ch_VirdGqrApKPow4X",   // redirect_url = https://susanhealthy.com/upsell.html
   WHOP_CHECKOUT_CONFIG_BUNDLE: "ch_M8eNcjS3wn3GuNk", // redirect_url = https://susanhealthy.com/upsell.html
+  WHOP_CHECKOUT_CONFIG_BUNDLE_XMAS: "ch_szmU5uSJTsy74qW", // book + Christmas, redirect_url = upsell.html
+  WHOP_CHECKOUT_CONFIG_BUNDLE_ALL: "ch_3NEativmAlbKYvH",  // book + Sweet + Christmas, redirect_url = upsell.html
   WHOP_UPSELL_URL: "https://whop.com/checkout/ch_3NjtZnwN6nvA0wx/", // upsell $39.99, redirects to susanhealthy.com/thank-you.html
   WHOP_UPSELL_DECLINE_URL: "thank-you.html",
 
