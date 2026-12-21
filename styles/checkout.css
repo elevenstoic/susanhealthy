@@ -143,3 +143,5 @@
 .co-bump__limit { font-size: 0.78rem; font-weight: 700; color: var(--cta-terracotta-hover); letter-spacing: 0.01em; }
 .co-tag--limited { text-transform: uppercase; letter-spacing: 0.08em; }
 .co-tag--limited { background: var(--cta-terracotta-hover); }
+.co-limited { display: inline-flex; align-items: center; gap: 0.3rem; vertical-align: 0.1em; margin-right: 0.35rem; background: #C4473A; color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.22rem 0.6rem 0.22rem 0.5rem; border-radius: 999px; line-height: 1.2; white-space: nowrap; }
+.co-bump--xmas { border-color: #C4473A; }
