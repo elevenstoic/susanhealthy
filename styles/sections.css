@@ -964,3 +964,13 @@ html { scroll-padding-top: 130px; }
 .flip__page.is-shine .flip__shine::before { animation: flipShine 0.9s ease-out 0.25s both; }
 @keyframes flipShine { 0% { left: -60%; opacity: 1; } 100% { left: 130%; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .flip__page.is-shine .flip__shine::before { animation: none; } }
+
+/* v6: compact trust badge on mobile (one line, left), tighter gap to the headline */
+@media (max-width: 899px) {
+  .hero__copy > .pill { align-self: flex-start; width: auto; max-width: 100%; gap: 0.45rem; padding: 0.3rem 0.85rem 0.3rem 0.3rem; font-size: 0.78rem; line-height: 1.2; }
+  .hero__copy > .pill .pill__avatar { width: 26px; height: 26px; }
+  .hero__copy > .pill .pill__text > span:not(.pill__stars) { display: none; }
+  .hero__copy > .pill .stars { font-size: 0.72rem; }
+  .hero__copy > .pill { margin: 0; }
+  .hero__copy > h1 { margin-top: 0; }
+}
