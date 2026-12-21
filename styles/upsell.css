@@ -118,3 +118,4 @@ body { background: #F3EEE5; }
 .up-pay__embed { min-height: 360px; text-align: left; }
 .up-pay__fine { margin: 0.75rem 0 0; font-size: 0.78rem; color: var(--ink-muted); }
 body.up-pay-open { overflow: hidden; }
+body.up-pay-open .up-sticky { display: none; }
