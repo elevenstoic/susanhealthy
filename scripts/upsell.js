@@ -66,11 +66,18 @@
   var mainCta = document.querySelector(".up-cta");
   if (sticky && mainCta && "IntersectionObserver" in window) {
     var btn = sticky.querySelector("a");
-    new IntersectionObserver(function (entries) {
-      var show = !entries[0].isIntersecting && entries[0].boundingClientRect.top > 0;
+    // Wait a few seconds before the bar slides in, so the page does not feel pushy at first.
+    var ready = false, below = false;
+    function apply() {
+      var show = ready && below;
       sticky.classList.toggle("is-visible", show);
       sticky.setAttribute("aria-hidden", show ? "false" : "true");
       if (btn) btn.tabIndex = show ? 0 : -1;
+    }
+    setTimeout(function () { ready = true; apply(); }, 6000);
+    new IntersectionObserver(function (entries) {
+      below = !entries[0].isIntersecting && entries[0].boundingClientRect.top > 0;
+      apply();
     }).observe(mainCta);
   }
 
