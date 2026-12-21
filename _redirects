@@ -1,0 +1,2 @@
+# Apple Pay / Google Pay domain verification for Whop Elements (proxied from Whop)
+/.well-known/apple-developer-merchantid-domain-association  https://whop.com/.well-known/apple-platform-integrator/apple-developer-merchantid-domain-association  200!
