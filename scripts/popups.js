@@ -183,7 +183,7 @@
       error.hidden = valid;
       input.setAttribute("aria-invalid", valid ? "false" : "true");
       if (!valid) { input.focus(); return; }
-      var target = cfg.BEEHIIV_FREE_RECIPES_URL || "#";
+      var target = "#"; // exit popups are disabled (no email capture yet)
       try {
         var url = new URL(target, window.location.href);
         url.searchParams.set("email", email);

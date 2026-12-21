@@ -34,9 +34,6 @@ window.SUSAN_CONFIG = {
   // 3. Optional Meta Pixel (leave empty string "" if not used yet)
   META_PIXEL_ID: "",
 
-  // 4. Beehiiv Free Recipes Signup (for Exit Popup 2)
-  BEEHIIV_FREE_RECIPES_URL: "https://REPLACE_WITH_BEEHIIV_SUBSCRIBE_URL",
-
   // 5. Real Date-Based Holiday Sale Countdown
   // Currently set to Dec 26, 2026 11:59:59 PM EST (-05:00).
   // To extend through Jan 1 Holiday Sale, change to: "2027-01-01T23:59:59-05:00"

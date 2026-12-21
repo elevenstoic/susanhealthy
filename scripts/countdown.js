@@ -6,6 +6,15 @@
   "use strict";
 
   var cfg = window.SUSAN_CONFIG || {};
+  var saleEnd = Date.parse(cfg.SALE_END_ISO || "");
+  // Keep the "Regular price ... after <date>" note in sync with SALE_END_ISO.
+  var note = document.querySelector("[data-sale-note]");
+  if (note && saleEnd) {
+    if (Date.now() > saleEnd) note.hidden = true;
+    else {
+      try { note.textContent = "Regular price $29.99 after " + new Date(saleEnd).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" }); } catch (e) {}
+    }
+  }
   var wrap = document.querySelector("[data-countdown-wrap]");
   if (!wrap) return;
 
@@ -19,6 +28,7 @@
   };
 
   var end = Date.parse(cfg.SALE_END_ISO || "");
+
   var timer = null;
 
   function pad(n) { return n < 10 ? "0" + n : String(n); }
