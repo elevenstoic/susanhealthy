@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Secure Checkout: Susan's Healthy Recipe Book</title>
+  <meta name="claude:search" content="Checkout page for a digital cookbook: product summary with sale price, an optional dessert-guide add-on as a dashed checkbox card, an order total and an embedded secure payment form on the right. Warm cream and sage styling.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2F4F3E">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/sections.css">
+  <link rel="stylesheet" href="styles/checkout.css">
+  <noscript><style>[data-media] > img { opacity: 1; }</style></noscript>
+
+  <script src="config.js"></script>
+</head>
+<body class="co-body">
+  <header class="co-header">
+    <div class="co-wrap co-header__inner">
+      <a class="co-brand" href="index.html"><img class="co-brand__avatar" src="assets/images/susan-avatar.jpg" alt="" width="40" height="40">Susan's Healthy World</a>
+      <p class="co-secure">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        Secure checkout
+      </p>
+    </div>
+  </header>
+
+  <main class="co-wrap co-grid" id="main">
+    <section class="co-left" aria-label="Your order">
+      <a class="co-back" href="index.html">← Back to the cookbook</a>
+
+      <div class="co-product">
+        <div class="co-product__cover" data-media>
+          <div class="book-css book-css--small" aria-hidden="true"><span class="book-css__title">Susan's<br>Healthy<br>Recipe Book</span></div>
+          <img src="assets/images/book-cover-600.webp" alt="" width="943" height="1346" decoding="async">
+        </div>
+        <div>
+          <h1 class="co-product__title">Susan's Healthy Recipe Book</h1>
+          <p class="co-product__meta">50 gut-friendly recipes · Instant PDF download</p>
+          <div class="co-product__price">
+            <span class="co-price">$14.99</span>
+            <s class="price-old">$29.99</s>
+            <span class="co-tag">Holiday Sale · 50% Off</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="co-extras__head">
+        <h2>Add to your order</h2>
+        <p class="co-extras__label">Optional extra</p>
+      </div>
+
+      <label class="co-bump" for="bump-sweet">
+        <input type="checkbox" id="bump-sweet" data-bump>
+        <span class="co-bump__box" aria-hidden="true"></span>
+        <span class="co-bump__cover" data-media>
+          <span class="mini-cover mini-cover--terra" aria-hidden="true"><span class="mini-cover__title">Sweet Without the Bloat</span></span>
+          <img src="assets/images/order-bump-cover.jpg" alt="" width="540" height="540" decoding="async">
+        </span>
+        <span class="co-bump__text">
+          <span class="co-bump__head">Yes, add <em>Sweet Without the Bloat</em></span>
+          <span class="co-bump__desc">25 more gut-friendly desserts that did not fit in Chapter 6: nice cream three ways, oat flour cookies, sweet potato brownies and baked pears. No wheat flour, no refined sugar.</span>
+        </span>
+        <span class="co-bump__price">
+          <s class="price-old">$15.99</s>
+          <strong>+$7.99</strong>
+          <span class="co-tag">Holiday Sale</span>
+        </span>
+      </label>
+
+      <dl class="co-lines">
+        <div><dt>Susan's Healthy Recipe Book</dt><dd>$14.99</dd></div>
+        <div data-bump-line hidden><dt>Sweet Without the Bloat</dt><dd>$7.99</dd></div>
+      </dl>
+      <div class="co-total">
+        <span>Total</span>
+        <strong data-total>$14.99</strong>
+      </div>
+      <p class="co-fine">Prices in USD · one-time payment · the payment form may show your local currency and any sales tax</p>
+
+      <ul class="co-checks" role="list">
+        <li>Instant access right after payment</li>
+        <li>A download link is also sent to your email</li>
+        <li>No subscription, nothing to cancel</li>
+        <li>Secure payment processed by Whop</li>
+      </ul>
+    </section>
+
+    <section class="co-right" aria-labelledby="pay-title">
+      <div class="co-pay">
+        <p class="co-pay__label" id="pay-title">Secure payment by Whop</p>
+        <div id="whop-checkout" class="co-pay__mount" aria-live="polite">
+          <p class="co-pay__loading">Loading secure payment form…</p>
+        </div>
+        <div class="co-pay__fallback" data-fallback hidden>
+          <p>The payment form could not load here. You can finish your order on Whop's secure checkout page instead.</p>
+          <a class="btn btn--primary btn--block" href="#" data-fallback-link>Continue to secure checkout</a>
+        </div>
+        <p class="co-pay__trust">Apple Pay · Google Pay · Card · Secure checkout via Whop</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="co-footer co-wrap">
+    <p>Questions about your order? Contact us anytime at <a data-support-email href="#">support</a>.</p>
+    <p>© 2026 Susan's Healthy World. All rights reserved.</p>
+  </footer>
+
+  <script src="scripts/analytics.js" defer></script>
+  <script src="scripts/main.js" defer></script>
+  <script src="scripts/checkout.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+:root {
+  /* Core Editorial Palette */
+  --bg-cream: #F7F2E8;
+  --bg-surface: #EDE4D3;
+  --bg-white-warm: #FCF9F4;
+  --sage-deep: #2F4F3E;
+  --sage-muted: #4A6B58;
+  --sage-tint: #E6EFEA;
+
+  /* Text */
+  --ink-primary: #26231F;
+  --ink-secondary: #544D44;
+  --ink-muted: #756B5E;
+
+  /* Action & Accents */
+  --cta-terracotta: #C45A3B;
+  --cta-terracotta-hover: #A8482C;
+  --gold-accent: #B8863B;
+  --border-warm: #DDD2C0;
+
+  /* Typography */
+  --font-serif: "Fraunces", "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Sizing (40+/50+ Large-Print Friendly) */
+  --text-body: 1.0625rem;      /* 17px mobile minimum */
+  --text-body-lg: 1.125rem;    /* 18px desktop */
+  --leading-body: 1.65;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-soft: 0 10px 30px rgba(38, 35, 31, 0.08);
+  --shadow-book: 0 20px 45px rgba(38, 35, 31, 0.16);
+  --max-width: 1060px;
+  --max-width-narrow: 740px;
+
+  /* Spacing scale */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.5rem;
+  --section-pad: clamp(3.5rem, 8vw, 6rem);
+}
