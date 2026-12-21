@@ -1,15 +1,17 @@
 /*
- * Upsell page (the last page of the funnel): a real 5-minute window. The deadline is stored once per
+ * Upsell page (the last page of the funnel): a real 7-minute window. The deadline is stored once per
  * browser, so reloading does not restart it, and when it runs out the offer
  * is actually removed from the page.
  */
 (function () {
   "use strict";
   var cfg = window.SUSAN_CONFIG || {};
-  var KEY = "susan_upsell_deadline_5m";
-  var WINDOW_MS = 5 * 60 * 1000;
+  var KEY = "susan_upsell_deadline_7m";
+  var WINDOW_MS = 7 * 60 * 1000;
 
   var deadline = 0;
+  // ?reset=1 starts a fresh window (for checking the page yourself)
+  if (/[?&]reset=1\b/.test(window.location.search)) { try { localStorage.removeItem(KEY); } catch (e) {} }
   try { deadline = parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) {}
   if (!deadline) {
     deadline = Date.now() + WINDOW_MS;
