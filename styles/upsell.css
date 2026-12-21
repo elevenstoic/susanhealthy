@@ -83,3 +83,23 @@ body { background: #F3EEE5; }
 .up-mock { width: min(70vw, 300px); transform: none; }
 .up-mock img { border-radius: 0; box-shadow: none; filter: drop-shadow(0 22px 30px rgba(38, 35, 31, 0.22)); }
 @media (prefers-reduced-motion: no-preference) { .up-mock { animation: upFloat2 6s ease-in-out infinite; } @keyframes upFloat2 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } } }
+
+/* v3: new upsell card image beside the headline (desktop), above the bullets (mobile) */
+.up-hero { display: grid; gap: 0.5rem; justify-items: center; margin-bottom: 1.5rem; }
+.up-hero .up-lede { margin-bottom: 0; }
+.up-mock { margin: 0 auto; width: min(68vw, 280px); }
+.up-mock img { filter: none; }
+.up-product { padding-top: 2.5rem; }
+.up-facts { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.up-facts li { background: #fff; border: 1px solid #CFDCCF; border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.88rem; color: var(--ink-secondary); }
+.up-facts strong { color: var(--sage-deep); font-size: 1rem; margin-right: 0.15rem; }
+@media (min-width: 760px) {
+  .up-hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; text-align: left; justify-items: stretch; }
+  .up-hero .up-lede { margin-left: 0; }
+  .up-mock { width: 100%; max-width: 290px; }
+}
+@media (max-width: 559px) {
+  .up-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+  .up-facts li { border-radius: 14px; padding: 0.45rem 0.3rem; font-size: 0.74rem; line-height: 1.25; display: flex; flex-direction: column; align-items: center; }
+  .up-facts strong { font-size: 1.15rem; margin: 0; }
+}

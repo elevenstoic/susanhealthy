@@ -56,15 +56,15 @@
 
       <div class="co-extras__head">
         <h2>Add to your order</h2>
-        <p class="co-extras__label">Optional extra</p>
+        <p class="co-extras__label">Optional extras</p>
       </div>
 
       <label class="co-bump" for="bump-sweet">
-        <input type="checkbox" id="bump-sweet" data-bump>
+        <input type="checkbox" id="bump-sweet" data-bump="sweet">
         <span class="co-bump__box" aria-hidden="true"></span>
         <span class="co-bump__cover" data-media>
           <span class="mini-cover mini-cover--terra" aria-hidden="true"><span class="mini-cover__title">Sweet Without the Bloat</span></span>
-          <img src="assets/images/order-bump-cover.jpg" alt="" width="540" height="540" decoding="async">
+          <img src="assets/images/cover-sweet-240.webp" alt="" width="240" height="360" decoding="async">
         </span>
         <span class="co-bump__text">
           <span class="co-bump__head">Yes, add <em>Sweet Without the Bloat</em></span>
@@ -77,9 +77,28 @@
         </span>
       </label>
 
+      <label class="co-bump co-bump--xmas" for="bump-xmas" data-bump-xmas hidden>
+        <input type="checkbox" id="bump-xmas" data-bump="xmas">
+        <span class="co-bump__box" aria-hidden="true"></span>
+        <span class="co-bump__cover">
+          <img src="assets/images/cover-christmas-240.webp" alt="" width="240" height="360" decoding="async">
+        </span>
+        <span class="co-bump__text">
+          <span class="co-bump__head">Yes, add <em>Christmas Without the Bloat</em> for $9</span>
+          <span class="co-bump__desc">20 holiday recipes with no flour and no refined sugar, from the first glass to the last cookie: the Holiday Sipper, herb roasted turkey breast, seed bread stuffing with apple and sage, gut-friendly gravy, almond flour gingerbread cookies and peppermint dark chocolate bark. Plus the Christmas Day Timeline, so the 25th runs itself.</span>
+          <span class="co-bump__limit">Limited edition: only until Christmas, Dec 25</span>
+        </span>
+        <span class="co-bump__price">
+          <s class="price-old">$19</s>
+          <strong>+$9</strong>
+          <span class="co-tag co-tag--limited">Limited</span>
+        </span>
+      </label>
+
       <dl class="co-lines">
         <div><dt>Susan's Healthy Recipe Book</dt><dd>$14.99</dd></div>
-        <div data-bump-line hidden><dt>Sweet Without the Bloat</dt><dd>$7.99</dd></div>
+        <div data-bump-line="sweet" hidden><dt>Sweet Without the Bloat</dt><dd>$7.99</dd></div>
+        <div data-bump-line="xmas" hidden><dt>Christmas Without the Bloat</dt><dd>$9.00</dd></div>
       </dl>
       <div class="co-total">
         <span>Total</span>

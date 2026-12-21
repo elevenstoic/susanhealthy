@@ -135,3 +135,11 @@
 .co-bump__price .price-old { font-size: 0.85rem; }
 .co-bump__price .co-tag { font-size: 0.66rem; padding: 0.2rem 0.5rem; }
 @media (max-width: 420px) { .co-bump__cover { width: 48px; } .co-product__cover { flex-basis: 72px; } }
+
+/* v3: real 6x9 product covers in the bumps + second (Christmas) bump */
+.co-bump__cover { aspect-ratio: 2 / 3; }
+.co-bump__cover > img { object-position: center; border-radius: 3px; }
+.co-bump + .co-bump { margin-top: 0.75rem; }
+.co-bump__limit { font-size: 0.78rem; font-weight: 700; color: var(--cta-terracotta-hover); letter-spacing: 0.01em; }
+.co-tag--limited { text-transform: uppercase; letter-spacing: 0.08em; }
+.co-tag--limited { background: var(--cta-terracotta-hover); }

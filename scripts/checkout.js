@@ -10,10 +10,13 @@
 
   var cfg = window.SUSAN_CONFIG || {};
   var A = window.SusanAnalytics || { isConfigured: function () { return false; }, withUtms: function (u) { return u; }, track: function () {}, utms: {} };
-  var BOOK = 14.99, BUMP = 7.99;
+  var BOOK = 14.99, BUMP = 7.99, XMAS = 9.00;
 
-  var bump = document.querySelector("[data-bump]");
-  var bumpLine = document.querySelector("[data-bump-line]");
+  var bump = document.querySelector('[data-bump="sweet"]');
+  var xmas = document.querySelector('[data-bump="xmas"]');
+  var xmasCard = document.querySelector("[data-bump-xmas]");
+  var bumpLine = document.querySelector('[data-bump-line="sweet"]');
+  var xmasLine = document.querySelector('[data-bump-line="xmas"]');
   var totalEl = document.querySelector("[data-total]");
   var mountEl = document.getElementById("whop-checkout");
   var fallback = document.querySelector("[data-fallback]");
@@ -24,10 +27,20 @@
 
   function money(n) { return "$" + n.toFixed(2); }
 
+  // The Christmas bump only shows once its combo plans exist and until Christmas Day ends.
+  var xmasEnd = Date.parse(cfg.XMAS_BUMP_END_ISO || "");
+  var xmasLive = !!xmas && A.isConfigured(cfg.WHOP_PLAN_BUNDLE_XMAS) && A.isConfigured(cfg.WHOP_PLAN_BUNDLE_ALL) &&
+    !(xmasEnd && Date.now() > xmasEnd);
+  if (xmasCard) xmasCard.hidden = !xmasLive;
+  if (!xmasLive && xmas) xmas.checked = false;
+
+  function sweetOn() { return !!(bump && bump.checked); }
+  function xmasOn() { return !!(xmasLive && xmas && xmas.checked); }
+
   function renderTotals() {
-    var on = bump && bump.checked;
-    if (bumpLine) bumpLine.hidden = !on;
-    if (totalEl) totalEl.textContent = money(BOOK + (on ? BUMP : 0));
+    if (bumpLine) bumpLine.hidden = !sweetOn();
+    if (xmasLine) xmasLine.hidden = !xmasOn();
+    if (totalEl) totalEl.textContent = money(BOOK + (sweetOn() ? BUMP : 0) + (xmasOn() ? XMAS : 0));
   }
 
   function showFallback(reason) {
@@ -61,11 +74,12 @@
 
   function mount() {
     if (!A.isConfigured(cfg.WHOP_PLAN_BOOK)) { showFallback("WHOP_PLAN_BOOK not set in config.js"); return; }
-    var withBump = bump && bump.checked;
-    // Preferred: a single bundle plan (Whop refuses some multi-plan carts). Otherwise a two-item cart.
+    var withBump = sweetOn(), withXmas = xmasOn();
+    // One combined plan per selection (Whop refuses multi-plan carts in the embed).
+    var key = withBump && withXmas ? "WHOP_PLAN_BUNDLE_ALL" : withXmas ? "WHOP_PLAN_BUNDLE_XMAS" : withBump ? "WHOP_PLAN_BUNDLE" : "WHOP_PLAN_BOOK";
     var purchase;
-    if (withBump && A.isConfigured(cfg.WHOP_PLAN_BUNDLE)) purchase = { plan: cfg.WHOP_PLAN_BUNDLE.trim() };
-    else if (withBump && A.isConfigured(cfg.WHOP_PLAN_BUMP)) purchase = { items: [{ plan: cfg.WHOP_PLAN_BOOK.trim() }, { plan: cfg.WHOP_PLAN_BUMP.trim() }] };
+    if (A.isConfigured(cfg[key])) purchase = { plan: cfg[key].trim() };
+    else if (withBump && !withXmas && A.isConfigured(cfg.WHOP_PLAN_BUMP)) purchase = { items: [{ plan: cfg.WHOP_PLAN_BOOK.trim() }, { plan: cfg.WHOP_PLAN_BUMP.trim() }] };
     else purchase = { plan: cfg.WHOP_PLAN_BOOK.trim() };
 
     loadWhop().then(function () {
@@ -75,7 +89,7 @@
         plan: purchase.plan,
         items: purchase.items,
         attribution: attribution(),
-        metadata: { bump: withBump ? "sweet_without_the_bloat" : "none" },
+        metadata: { bump: [withBump ? "sweet_without_the_bloat" : "", withXmas ? "christmas_without_the_bloat" : ""].filter(Boolean).join("+") || "none" },
         locale: "en",
         onComplete: function () {
           A.track("checkout_complete");
@@ -99,13 +113,15 @@
     }).catch(function (err) { showFallback(err && err.message); });
   }
 
-  if (bump) {
-    bump.addEventListener("change", function () {
+  [[bump, "order_bump"], [xmas, "order_bump_xmas"]].forEach(function (pair) {
+    var box = pair[0];
+    if (!box) return;
+    box.addEventListener("change", function () {
       renderTotals();
-      A.track(bump.checked ? "order_bump_added" : "order_bump_removed");
+      A.track(pair[1] + (box.checked ? "_added" : "_removed"));
       if (handle) mount();
     });
-  }
+  });
 
   renderTotals();
   mount();
