@@ -1,5 +1,5 @@
 /*
- * Upsell page (the last page of the funnel): a real 7-minute window. The deadline is stored once per
+ * Upsell page (the last page of the funnel): a real 5-minute window. The deadline is stored once per
  * browser, so reloading does not restart it, and when it runs out the offer
  * is actually removed from the page.
  */
@@ -10,8 +10,8 @@
   // succeeded (or absent) status is a real order; anything else goes back to the checkout.
   var st = new URLSearchParams(window.location.search).get("status");
   if (st && st !== "succeeded") { window.location.replace("checkout.html"); return; }
-  var KEY = "susan_upsell_deadline_7m";
-  var WINDOW_MS = 7 * 60 * 1000;
+  var KEY = "susan_upsell_deadline_5m";
+  var WINDOW_MS = 5 * 60 * 1000;
 
   var deadline = 0;
   // ?reset=1 starts a fresh window (for checking the page yourself)
@@ -24,7 +24,8 @@
 
   var offer = document.querySelector("[data-offer]");
   var expired = document.querySelector("[data-offer-expired]");
-  var timer = document.querySelector("[data-offer-timer]");
+  var timers = document.querySelectorAll("[data-offer-timer]");
+  var timerBox = document.querySelector(".up-timer");
   var sticky = document.querySelector("[data-up-sticky]");
 
   function end() {
@@ -37,7 +38,10 @@
     var left = deadline - Date.now();
     if (left <= 0) { end(); return; }
     var m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
-    if (timer) timer.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    var txt = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    for (var i = 0; i < timers.length; i++) timers[i].textContent = txt;
+    // last minute: the timer turns red and pulses, so the real deadline is impossible to miss
+    if (left < 60000) { if (timerBox) timerBox.classList.add("is-final"); if (sticky) sticky.classList.add("is-final"); }
     setTimeout(tick, 1000 - (left % 1000));
   }
   tick();

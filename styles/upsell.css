@@ -119,3 +119,10 @@ body { background: #F3EEE5; }
 .up-pay__fine { margin: 0.75rem 0 0; font-size: 0.78rem; color: var(--ink-muted); }
 body.up-pay-open { overflow: hidden; }
 body.up-pay-open .up-sticky { display: none; }
+
+/* last minute of the real 5-minute window */
+.up-sticky__kicker span { font-variant-numeric: tabular-nums; }
+.up-timer.is-final { background: #C4473A; border-color: #C4473A; color: #fff; animation: upPulse 1s ease-in-out infinite; }
+.up-sticky.is-final .up-sticky__kicker { color: #C4473A; }
+@keyframes upPulse { 50% { transform: scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .up-timer.is-final { animation: none; } }
