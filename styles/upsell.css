@@ -126,3 +126,4 @@ body.up-pay-open .up-sticky { display: none; }
 .up-sticky.is-final .up-sticky__kicker { color: #C4473A; }
 @keyframes upPulse { 50% { transform: scale(1.02); } }
 @media (prefers-reduced-motion: reduce) { .up-timer.is-final { animation: none; } }
+.up-sticky__kicker { white-space: nowrap; }
