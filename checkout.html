@@ -19,118 +19,107 @@
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/sections.css">
   <link rel="stylesheet" href="styles/checkout.css">
+  <link rel="stylesheet" href="styles/checkout-v2.css">
   <noscript><style>[data-media] > img { opacity: 1; }</style></noscript>
 
   <script src="config.js"></script>
 </head>
-<body class="co-body">
-  <header class="co-header">
-    <div class="co-wrap co-header__inner">
-      <a class="co-brand" href="index.html"><img class="co-brand__avatar" src="assets/images/susan-avatar.jpg" alt="" width="40" height="40">Susan's Healthy World</a>
-      <p class="co-secure">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-        Secure checkout
-      </p>
-    </div>
+<body class="co-body co2">
+  <header class="co2-header">
+    <a class="logo co2-logo" href="index.html" aria-label="Susan's Healthy World"><span class="logo__script">Susan's</span><span class="logo__caps">Healthy World</span></a>
+    <a class="co2-back" href="index.html">← Back to the book</a>
   </header>
 
-  <main class="co-wrap co-grid" id="main">
-    <section class="co-left" aria-label="Your order">
-      <a class="co-back" href="index.html">← Back to the cookbook</a>
-
-      <div class="co-product">
-        <div class="co-product__cover" data-media>
-          <div class="book-css book-css--small" aria-hidden="true"><span class="book-css__title">Susan's<br>Healthy<br>Recipe Book</span></div>
-          <img src="assets/images/book-cover-600.webp" alt="" width="943" height="1346" decoding="async">
-        </div>
-        <div>
-          <h1 class="co-product__title">Susan's Healthy Recipe Book</h1>
-          <p class="co-product__meta">50 gut-friendly recipes · Instant PDF download</p>
-          <div class="co-product__price">
-            <span class="co-price">$14.99</span>
-            <s class="price-old">$29.99</s>
-            <span class="co-tag">Holiday Sale · 50% Off</span>
-          </div>
-        </div>
+  <main class="co2-main" id="main">
+    <section class="co2-product" aria-label="Your order">
+      <img class="co2-product__cover" src="assets/images/book-cover-600.webp" alt="" width="943" height="1346" decoding="async">
+      <div class="co2-product__text">
+        <h1>Susan's Healthy Recipe Book</h1>
+        <p>50 recipes · Instant PDF</p>
       </div>
-
-      <div class="co-extras__head">
-        <h2>Add to your order</h2>
-        <p class="co-extras__label">Optional extras</p>
+      <div class="co2-product__price">
+        <p><s>$29.99</s> <strong>$14.99</strong></p>
+        <p class="co2-muted">USD · Pay once</p>
       </div>
-
-      <label class="co-bump co-bump--xmas" for="bump-xmas" data-bump-xmas hidden>
-        <input type="checkbox" id="bump-xmas" data-bump="xmas">
-        <span class="co-bump__box" aria-hidden="true"></span>
-        <span class="co-bump__cover">
-          <img src="assets/images/cover-christmas-240.webp" alt="" width="240" height="360" decoding="async">
-        </span>
-        <span class="co-bump__text">
-          <span class="co-bump__head"><span class="co-limited"><span aria-hidden="true">🎄</span> Limited</span> Yes, add <em>Christmas Without the Bloat</em> for $9</span>
-          <span class="co-bump__desc">20 holiday recipes with no flour and no refined sugar, like herb roasted turkey breast, gut-friendly gravy and almond flour gingerbread cookies.</span>
-          <span class="co-bump__limit">Limited edition: only until Christmas, Dec 25</span>
-        </span>
-        <span class="co-bump__price">
-          <s class="price-old">$19</s>
-          <strong>+$9</strong>
-        </span>
-      </label>
-
-      <label class="co-bump" for="bump-sweet">
-        <input type="checkbox" id="bump-sweet" data-bump="sweet">
-        <span class="co-bump__box" aria-hidden="true"></span>
-        <span class="co-bump__cover" data-media>
-          <span class="mini-cover mini-cover--terra" aria-hidden="true"><span class="mini-cover__title">Sweet Without the Bloat</span></span>
-          <img src="assets/images/cover-sweet-240.webp" alt="" width="240" height="360" decoding="async">
-        </span>
-        <span class="co-bump__text">
-          <span class="co-bump__head">Yes, add <em>Sweet Without the Bloat</em></span>
-          <span class="co-bump__desc">25 more gut-friendly desserts, like nice cream, oat flour cookies and sweet potato brownies. No refined sugar.</span>
-        </span>
-        <span class="co-bump__price">
-          <s class="price-old">$15.99</s>
-          <strong>+$7</strong>
-          <span class="co-tag">Holiday Sale</span>
-        </span>
-      </label>
-
-      <dl class="co-lines">
-        <div><dt>Susan's Healthy Recipe Book</dt><dd>$14.99</dd></div>
-        <div data-bump-line="xmas" hidden><dt>Christmas Without the Bloat</dt><dd>$9.00</dd></div>
-        <div data-bump-line="sweet" hidden><dt>Sweet Without the Bloat</dt><dd>$7.00</dd></div>
-      </dl>
-      <div class="co-total">
-        <span>Total</span>
-        <strong data-total>$14.99</strong>
-      </div>
-      <p class="co-fine">Prices in USD · one-time payment · the payment form may show your local currency and any sales tax</p>
-
-      <ul class="co-checks" role="list">
-        <li>Instant access right after payment</li>
-        <li>A download link is also sent to your email</li>
-        <li>No subscription, nothing to cancel</li>
-        <li>Secure payment processed by Whop</li>
-      </ul>
     </section>
 
-    <section class="co-right" aria-labelledby="pay-title">
-      <div class="co-pay">
-        <p class="co-pay__label" id="pay-title">Secure payment by Whop</p>
-        <div id="whop-checkout" class="co-pay__mount" aria-live="polite">
-          <p class="co-pay__loading">Loading secure payment form…</p>
-        </div>
-        <div class="co-pay__fallback" data-fallback hidden>
-          <p>The payment form could not load here. You can finish your order on Whop's secure checkout page instead.</p>
-          <a class="btn btn--primary btn--block" href="#" data-fallback-link>Continue to secure checkout</a>
-        </div>
-        <p class="co-pay__trust">Apple Pay · Google Pay · Card · Secure checkout via Whop</p>
+    <div class="co2-trust">
+      <span class="co2-stars" aria-hidden="true">★★★★★</span>
+      <span><strong>800+</strong> happy readers</span>
+      <span class="co2-sep" aria-hidden="true">·</span>
+      <span class="co2-sale">50% off today</span>
+    </div>
+    <p class="co2-facts">One payment · Instant PDF · No subscription</p>
+
+    <label class="co2-bump co2-bump--xmas" for="bump-xmas" data-bump-xmas hidden>
+      <span class="co2-bump__pick"><span class="co2-arrow" aria-hidden="true">↓</span><input type="checkbox" id="bump-xmas" data-bump="xmas"><span class="co2-box" aria-hidden="true"></span></span>
+      <span class="co2-bump__text">
+        <span class="co2-bump__title"><span class="co-limited"><span aria-hidden="true">🎄</span> Limited</span> Add Christmas recipes</span>
+        <span class="co2-bump__sub">20 holiday recipes, no flour, no refined sugar</span>
+        <span class="co2-bump__price"><s>$19</s> <strong>+$9</strong> <span class="co2-save">SAVE 52%</span></span>
+        <span class="co2-bump__note co2-bump__note--limit">Only until Christmas, Dec 25</span>
+      </span>
+      <img class="co2-bump__cover" src="assets/images/cover-christmas-240.webp" alt="" width="240" height="360" decoding="async">
+    </label>
+
+    <label class="co2-bump" for="bump-sweet">
+      <span class="co2-bump__pick"><span class="co2-arrow" aria-hidden="true">↓</span><input type="checkbox" id="bump-sweet" data-bump="sweet"><span class="co2-box" aria-hidden="true"></span></span>
+      <span class="co2-bump__text">
+        <span class="co2-bump__title">Add the 25 desserts</span>
+        <span class="co2-bump__sub">Nice cream, oat cookies, brownies. No refined sugar</span>
+        <span class="co2-bump__price"><s>$15.99</s> <strong>+$7</strong> <span class="co2-save">SAVE 56%</span></span>
+      </span>
+      <img class="co2-bump__cover" src="assets/images/cover-sweet-240.webp" alt="" width="240" height="360" decoding="async">
+    </label>
+
+    <section class="co2-pay" aria-labelledby="pay-title">
+      <p class="co2-pay__head" id="pay-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        Secure payment with Whop <span aria-hidden="true">↓</span>
+        <span class="co2-total">Total <strong data-total>$14.99</strong></span>
+      </p>
+      <div id="whop-checkout" class="co-pay__mount" aria-live="polite">
+        <p class="co-pay__loading">Loading secure payment form…</p>
       </div>
+      <div class="co-pay__fallback" data-fallback hidden>
+        <p>The payment form could not load here. You can finish your order on Whop's secure checkout page instead.</p>
+        <a class="btn btn--primary btn--block" href="#" data-fallback-link>Continue to secure checkout</a>
+      </div>
+    </section>
+
+    <p class="co2-after"><strong>One-time payment. No subscription.</strong><br>Save the PDF on your phone or print it at home.</p>
+
+    <blockquote class="co2-quote">
+      <p>"I'm 52 and I've tried so many different things for bloating. What I love about this book is how simple everything is."</p>
+      <footer><img src="assets/images/review-jennifer.jpg" alt="" width="36" height="36"> Jennifer M. · Verified Reader</footer>
+    </blockquote>
+
+    <p class="co2-fine">Whop securely handles the payment and may show your total in your local currency with any sales tax. Review the final amount before paying. This is a digital book you read on your phone or print at home. Nothing is shipped.</p>
+    <p class="co2-fine">Questions before you buy? <a data-support-email href="#">support</a></p>
+
+    <section class="co2-details" aria-labelledby="details-title">
+      <div class="co2-details__top">
+        <img src="assets/images/book-cover-600.webp" alt="Susan's Healthy Recipe Book cover" width="943" height="1346" loading="lazy" decoding="async">
+        <div>
+          <p class="co2-kicker">Your digital cookbook</p>
+          <h2 id="details-title">Susan's Healthy <em>Recipe Book.</em></h2>
+          <p class="co2-muted">By Susan</p>
+        </div>
+      </div>
+      <h3>Real food that does not leave you heavy.</h3>
+      <ul class="co2-list" role="list">
+        <li>50 gut-friendly recipes on one page each</li>
+        <li>The 7-Day Debloat Reset with 2 shopping lists</li>
+        <li>No wheat flour, no refined sugar</li>
+        <li>Pantry list, kitchen swaps and printable cards</li>
+      </ul>
+      <p class="co2-muted">Read on your phone, tablet or computer. Digital product, no physical book is shipped.</p>
     </section>
   </main>
 
-  <footer class="co-footer co-wrap">
-    <p>Questions about your order? Contact us anytime at <a data-support-email href="#">support</a>.</p>
-    <p>© 2026 Susan's Healthy World. All rights reserved.</p>
+  <footer class="co2-footer">
+    <p>Payment handled by Whop. Order help: <a data-support-email href="#">support</a></p>
+    <p>© 2026 Susan's Healthy World</p>
   </footer>
 
   <script src="scripts/analytics.js" defer></script>
