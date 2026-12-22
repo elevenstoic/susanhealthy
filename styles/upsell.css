@@ -127,3 +127,5 @@ body.up-pay-open .up-sticky { display: none; }
 @keyframes upPulse { 50% { transform: scale(1.02); } }
 @media (prefers-reduced-motion: reduce) { .up-timer.is-final { animation: none; } }
 .up-sticky__kicker { white-space: nowrap; }
+/* stronger red from the start (final minute stays solid red) */
+.up-timer:not(.is-final) { background: #FADBD4; border: 2px solid #D9483A; color: #B8322A; box-shadow: 0 4px 14px rgba(217,72,58,.18); }
