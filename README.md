@@ -15,6 +15,7 @@ Both use two Netlify functions in `netlify/functions` that talk to Whop:
 - `/api/download` sends a buyer to a fresh PDF link of a book they paid for
 
 They need the environment variable `WHOP_API_KEY` in Netlify (an account API key of this Whop business; never put it in this repo).
+`/api/check` on a deploy preview tells whether the key works. A new key only counts after the next deploy.
 Without it the offers open Whop's payment form and the downloads page points to the email.
 
 Look at the funnel without paying: open a deploy preview with `/upsell.html?reset=1&demo=1` (`&step=sweet` jumps to one offer, `&b=sweet` pretends that book was already bought).
