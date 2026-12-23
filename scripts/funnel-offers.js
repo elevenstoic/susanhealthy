@@ -8,7 +8,7 @@
  *   checkout Whop checkout configuration for the payment form (when one click is not possible)
  *   last     texts used when nothing else follows
  *   vary     other texts for buyers who have all books in "has"; the first match wins, no match keeps the texts above it
- *   sure     the window after "No thanks", with its own buy button
+ *   sure     optional window after "No thanks", with its own buy button (only the first offer has one)
  */
 (function () {
   "use strict";
@@ -57,12 +57,7 @@
           { t: "4 Prep Sundays", d: "Minute by minute, so Monday is already done." },
           { t: "4 shopping lists with tick boxes", d: "Everything sorted by store section." }
         ],
-        yes: "Yes! Add the plan for $17.99", no: "No thanks, just my recipes",
-        sure: {
-          title: "Are you sure? It's the whole plan for $17.99.",
-          text: "All 28 days, all 4 shopping lists and the free fridge sheets. This is the lowest price for the plan here, and this offer won't come back.",
-          yes: "Yes, add the plan for $17.99", no: "No, continue without the plan"
-        }
+        yes: "Yes! Add the plan for $17.99", no: "No thanks, just my recipes"
       },
       {
         id: "sweet", book: "sweet", addon: true, minutes: 4, price: "$7", was: "$15.99", checkout: "ch_UHhmDD7UeUxdZeE",
@@ -78,12 +73,7 @@
           { has: ["plan", "xmas"], title: "Your month and Christmas are planned." },
           { has: ["plan"], title: "Your meals are planned." },
           { has: ["xmas"], title: "Your Christmas is covered.", accent: "What about something sweet for every other day?" }
-        ],
-        sure: {
-          title: "Sure you want to skip dessert?",
-          text: "When you want something sweet after dinner, you'll have 25 recipes without white flour or refined sugar. Most need five ingredients and 15 minutes.",
-          yes: "Yes, add the desserts for $7", no: "No, I'll skip dessert"
-        }
+        ]
       },
       {
         id: "sweet_down", book: "sweet", addon: true, after: "sweet", minutes: 2, price: "$4.99", was: "$7", checkout: "ch_JbFzH3OujpjdT7j",
@@ -91,12 +81,7 @@
         img: SWEET, name: "Sweet Without the Bloat: 25 desserts",
         bullets: [{ t: "Brownies, nice cream and baked fruit", d: "No white flour, no refined sugar." }],
         yes: "Yes! Add it for $4.99", no: "No thanks, not for me",
-        last: { title: "One last thing.", no: LAST_NO },
-        sure: {
-          title: "Are you sure? 25 desserts for $4.99.",
-          text: "That's about 20 cents a recipe. It's the lowest price for this book here, and this offer won't come back.",
-          yes: "Yes, add it for $4.99", no: "No, continue without it"
-        }
+        last: { title: "One last thing.", no: LAST_NO }
       },
       {
         id: "xmas", book: "xmas", addon: true, ends: cfg.XMAS_BUMP_END_ISO, minutes: 4, price: "$9", was: "$19", checkout: "ch_JYasuoD0wYdjEuQ",
@@ -112,24 +97,14 @@
           { has: ["plan", "sweet"], title: "Your meals and desserts are covered.", accent: "Now enjoy Christmas without the bloat." },
           { has: ["plan"], title: "Your everyday meals are planned.", accent: "Now enjoy Christmas without the bloat." },
           { has: ["sweet"], title: "You've got dinner and dessert.", accent: "Now enjoy Christmas without the bloat." }
-        ],
-        sure: {
-          title: "Sure your Christmas is all set?",
-          text: "With the Christmas Day Timeline you know what to do and when, so you sit at the table too. 20 holiday recipes and the full shopping list are in there with it.",
-          yes: "Yes, add the Christmas book for $9", no: "No, my Christmas is set"
-        }
+        ]
       },
       {
         id: "xmas_down", book: "xmas", addon: true, after: "xmas", ends: cfg.XMAS_BUMP_END_ISO, minutes: 2, price: "$5.99", was: "$9", checkout: "ch_par1gStcxiPYmKo",
         title: "One last thing.", accent: "The Christmas book for $5.99.",
         img: XMAS, name: "Christmas Without the Bloat: 20 recipes",
         bullets: [{ t: "20 holiday recipes", d: "With the timeline and the full shopping list." }],
-        yes: "Yes! Add it for $5.99", no: LAST_NO,
-        sure: {
-          title: "Are you sure? All of Christmas for $5.99.",
-          text: "20 recipes, the timeline and the shopping list. It's the lowest price for this book here, and this offer won't come back.",
-          yes: "Yes, add it for $5.99", no: "No, take me to my downloads"
-        }
+        yes: "Yes! Add it for $5.99", no: LAST_NO
       }
     ],
 
