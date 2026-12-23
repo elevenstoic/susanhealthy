@@ -45,6 +45,8 @@
 
   /* Pages after the order (funnel.css) */
   --fn-page: #FBF6EC;
+  --fn-brand: #2F5A43;
+  --fn-brand-tint: #EAF2EC;
   --fn-red: #B8322A;
   --fn-red-light: #CF4A3D;
   --fn-red-dark: #8A211B;

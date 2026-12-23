@@ -1,4 +1,5 @@
-/* Pages after the order: one-click offers (upsell.html) and downloads (thank-you.html). Colours: --fn-* in tokens.css */
+/* Pages after the order: one-click offers (upsell.html) and downloads (thank-you.html). Colours: --fn-* in tokens.css.
+   The brand colour carries the page, red is kept for the timer, the pill, the free bonus and the button. */
 .fn-page { background: var(--fn-page); }
 .fn-wrap { width: 100%; max-width: 520px; margin: 0 auto; padding: 1.1rem 0.9rem 2rem; }
 
@@ -11,8 +12,8 @@
 
 /* ---------- offer card ---------- */
 .fn-card {
-  background: linear-gradient(180deg, var(--fn-tint) 0, #fff 190px);
-  border: 2px solid var(--fn-red); border-radius: 18px; padding: 0.95rem;
+  background: linear-gradient(180deg, var(--fn-brand-tint) 0, #fff 190px);
+  border: 2px solid var(--fn-brand); border-radius: 18px; padding: 0.95rem;
   box-shadow: 0 14px 34px rgba(38, 35, 31, 0.1); text-align: center;
 }
 .fn-card[hidden] { display: none; }
@@ -29,7 +30,7 @@
   background: var(--fn-red); color: #fff; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase;
 }
 .fn-title { margin: 0.8rem 0 0.85rem; font-size: clamp(1.7rem, 7.4vw, 2.1rem); line-height: 1.12; font-weight: 700; outline: none; text-wrap: balance; }
-.fn-title em { display: block; color: var(--fn-red); font-weight: 600; }
+.fn-title em { display: block; color: var(--fn-brand); font-weight: 600; }
 .fn-lede { margin-bottom: 1.5rem !important; color: var(--ink-secondary); font-size: 1rem; line-height: 1.55; }
 
 .fn-product { position: relative; padding: 1rem 0.75rem; border: 1.5px solid var(--fn-gold); border-radius: 14px; background: #fff; }
@@ -50,13 +51,13 @@
 .fn-list div span { display: block; margin-top: 0.1rem; color: var(--ink-secondary); font-size: 0.93rem; line-height: 1.45; }
 .fn-list .is-free strong { color: var(--fn-red); }
 .fn-check, .fn-gift { flex: 0 0 24px; height: 24px; margin-top: 0.05rem; }
-.fn-check { display: grid; place-items: center; border-radius: 50%; background: var(--fn-red); }
+.fn-check { display: grid; place-items: center; border-radius: 50%; background: var(--fn-brand); }
 .fn-check svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .fn-gift { font-size: 1.25rem; line-height: 1.2; }
 
 .fn-price { margin-bottom: 0.9rem; padding: 0.75rem; border: 1.5px solid var(--fn-gold); border-radius: 14px; background: #fff; }
 .fn-price__label { color: var(--fn-gold-text); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
-.fn-price__row { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 700; line-height: 1.15; color: var(--fn-red); }
+.fn-price__row { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 700; line-height: 1.15; color: var(--fn-brand); }
 .fn-price__row s { margin-left: 0.2rem; font-size: 1.25rem; font-weight: 500; color: var(--ink-muted); }
 .fn-price__sub { font-size: 0.88rem; font-weight: 600; color: var(--ink-secondary); }
 
