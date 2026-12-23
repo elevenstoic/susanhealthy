@@ -1,0 +1,132 @@
+/* Pages after the order: one-click offers (upsell.html) and downloads (thank-you.html). Colours: --fn-* in tokens.css.
+   The brand colour carries the page, red is kept for the timer, the pill, the price, the free bonus and the button. */
+.fn-page { background: var(--fn-page); }
+.fn-wrap { width: 100%; max-width: 520px; margin: 0 auto; padding: 1.1rem 0.9rem 2rem; }
+
+/* ---------- top line ---------- */
+.fn-top { text-align: center; margin-bottom: 1rem; }
+.fn-top p + p { margin-top: 0.2rem; }
+.fn-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fn-green); }
+.fn-line { font-size: 1.02rem; font-weight: 700; line-height: 1.4; text-wrap: balance; }
+.fn-skip { display: inline-block; padding: 0.45rem 0.75rem; font-size: 0.92rem; font-weight: 600; color: var(--ink-secondary); }
+
+/* ---------- offer card ---------- */
+.fn-card {
+  background: linear-gradient(180deg, var(--fn-brand-tint) 0, #fff 190px);
+  border: 2px solid var(--fn-brand); border-radius: 18px; padding: 0.95rem;
+  box-shadow: 0 14px 34px rgba(38, 35, 31, 0.1); text-align: center;
+}
+.fn-card[hidden] { display: none; }
+.fn-card p + p, .fn-card p { margin-top: 0; }
+.fn-timer {
+  display: flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 46px;
+  background: #fff; border: 1px solid var(--fn-line); border-radius: 12px; color: var(--fn-red); font-size: clamp(0.82rem, 3.9vw, 0.95rem); font-weight: 700; white-space: nowrap;
+}
+.fn-timer svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.fn-timer strong { font-family: var(--font-serif); font-size: 1.45rem; line-height: 1; font-variant-numeric: tabular-nums; min-width: 2.6ch; text-align: left; }
+.fn-timer.is-final { background: var(--fn-red); border-color: var(--fn-red); color: #fff; }
+.fn-pill {
+  display: inline-block; margin: 0.85rem 0 0 !important; padding: 0.35rem 0.95rem; border-radius: 99px;
+  background: var(--fn-red); color: #fff; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase;
+}
+.fn-title { margin: 0.8rem 0 0.85rem; font-size: clamp(1.7rem, 7.4vw, 2.1rem); line-height: 1.12; font-weight: 700; outline: none; text-wrap: balance; }
+.fn-title em { display: block; color: var(--fn-brand); font-weight: 600; }
+.fn-lede { margin-bottom: 1.5rem !important; color: var(--ink-secondary); font-size: 1rem; line-height: 1.55; }
+
+.fn-product { position: relative; padding: 1rem 0.75rem; border: 1.5px solid var(--fn-gold); border-radius: 14px; background: #fff; }
+.fn-ribbon {
+  position: absolute; top: -0.95rem; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  padding: 0.3rem 0.85rem; border-radius: 7px; background: var(--ink-primary); color: #fff; font-size: 0.82rem; font-weight: 700;
+}
+.fn-product img { width: 46%; max-width: 190px; margin: 0 auto; }
+.fn-product img.is-duo { width: 74%; max-width: 330px; }
+.fn-card--big .fn-product img.is-duo { width: 96%; max-width: 420px; margin-top: 0.35rem; }
+.fn-name { margin-top: 0.4rem !important; font-family: var(--font-serif); font-size: 1.22rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.fn-tagline { margin-top: 0.3rem !important; color: var(--fn-gold-text); font-size: 0.95rem; font-weight: 700; text-wrap: balance; }
+
+.fn-list { margin: 0.6rem 0 1rem; text-align: left; }
+.fn-list li { display: flex; gap: 0.7rem; padding: 0.7rem 0.1rem; border-bottom: 1px solid var(--fn-line); }
+.fn-list li:last-child { border-bottom: 0; }
+.fn-list strong { display: block; font-size: 1.02rem; line-height: 1.35; }
+.fn-list div span { display: block; margin-top: 0.1rem; color: var(--ink-secondary); font-size: 0.93rem; line-height: 1.45; }
+.fn-list .is-free strong { color: var(--fn-red); }
+.fn-check, .fn-gift { flex: 0 0 24px; height: 24px; margin-top: 0.05rem; }
+.fn-check { display: grid; place-items: center; border-radius: 50%; background: var(--fn-brand); }
+.fn-check svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.fn-gift { font-size: 1.25rem; line-height: 1.2; }
+
+.fn-price { margin-bottom: 0.9rem; padding: 0.75rem; border: 1.5px solid var(--fn-gold); border-radius: 14px; background: #fff; }
+.fn-price__label { color: var(--fn-gold-text); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.fn-price__row { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 700; line-height: 1.15; color: var(--fn-red); }
+.fn-price__row s { margin-left: 0.2rem; font-size: 1.25rem; font-weight: 500; color: var(--ink-muted); }
+.fn-price__sub { font-size: 0.88rem; font-weight: 600; color: var(--ink-secondary); }
+
+.fn-yes, .fn-no { display: flex; align-items: center; justify-content: center; width: 100%; border-radius: 99px; font-family: var(--font-sans); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.fn-yes {
+  min-height: 62px; padding: 0.8rem 1.1rem; border: 0; color: #fff; font-size: 1.14rem;
+  background: linear-gradient(180deg, var(--fn-red-light), var(--fn-red)); box-shadow: 0 4px 0 var(--fn-red-dark), 0 12px 22px rgba(120, 20, 20, 0.22);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.fn-yes:hover { filter: brightness(1.05); }
+.fn-yes:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--fn-red-dark); }
+.fn-yes:disabled { cursor: default; opacity: 0.92; }
+.fn-yes.is-busy::before { content: ""; width: 20px; height: 20px; margin-right: 0.6rem; border: 3px solid rgba(255, 255, 255, 0.4); border-top-color: #fff; border-radius: 50%; animation: fn-spin 0.8s linear infinite; }
+@keyframes fn-spin { to { transform: rotate(360deg); } }
+.fn-fine { margin: 0.85rem 0.3rem !important; color: var(--ink-secondary); font-size: 0.83rem; line-height: 1.5; }
+.fn-no { min-height: 52px; padding: 0.7rem 1rem; border: 1px solid var(--border-warm); background: #fff; color: var(--ink-primary); font-size: 1rem; }
+.fn-no:hover { background: var(--bg-white-warm); }
+.fn-no:disabled { opacity: 0.5; }
+.fn-note { margin-top: 0.8rem !important; color: var(--ink-muted); font-size: 0.86rem; text-align: center; }
+.fn-msg { margin-bottom: 0.9rem !important; padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--fn-tint); color: var(--fn-red-dark); font-size: 0.95rem; font-weight: 600; line-height: 1.45; }
+.fn-page :focus-visible { outline: 3px solid var(--fn-gold); outline-offset: 2px; }
+.fn-page .fn-title:focus-visible { outline: none; }
+
+/* ---------- payment form ---------- */
+.fn-lock { overflow: hidden; }
+.fn-pay { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; }
+.fn-pay[hidden] { display: none; }
+.fn-pay__backdrop { position: absolute; inset: 0; background: rgba(20, 18, 15, 0.6); }
+.fn-pay__panel { position: relative; width: 100%; max-width: 520px; max-height: 94vh; max-height: 94dvh; overflow-y: auto; padding: 1.25rem 1rem 1.5rem; border-radius: 20px 20px 0 0; background: #fff; }
+.fn-pay__panel h2 { padding: 0 2.5rem; font-size: 1.3rem; text-align: center; }
+.fn-pay__price { margin: 0.25rem 0 0.9rem; text-align: center; }
+.fn-pay__embed { min-height: 360px; }
+.fn-pay__close { position: absolute; top: 0.6rem; right: 0.6rem; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bg-cream); font-size: 1.6rem; line-height: 1; }
+@media (min-width: 600px) { .fn-pay { align-items: center; padding: 1rem; } .fn-pay__panel { border-radius: 20px; } }
+
+/* ---------- downloads page ---------- */
+.ty-title { font-size: clamp(1.8rem, 7.6vw, 2.3rem); font-weight: 700; text-wrap: balance; }
+.fn-top .ty-sub { margin: 0.6rem auto 0; max-width: 26rem; color: var(--ink-secondary); font-size: 1rem; line-height: 1.5; }
+.ty-card { margin-top: 1rem; padding: 1.1rem; border-radius: 18px; background: #fff; box-shadow: 0 8px 24px rgba(38, 35, 31, 0.07); }
+.ty-card[hidden] { display: none; }
+.ty-card h2 { font-size: 1.32rem; font-weight: 700; }
+.ty-buttons { display: grid; gap: 0.7rem; }
+.ty-dl { display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 1rem; border-radius: 12px; background: var(--fn-green); color: #fff; text-align: left; text-decoration: none; }
+.ty-dl:hover { filter: brightness(1.1); }
+.ty-dl svg { flex: 0 0 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ty-dl strong, .ty-dl small { display: block; line-height: 1.35; }
+.ty-dl small { margin-top: 0.1rem; font-size: 0.88rem; opacity: 0.9; }
+.ty-book { text-align: center; }
+.ty-book img { width: 56%; max-width: 235px; margin: 0 auto 0.6rem; }
+.ty-book img.is-duo { width: 82%; max-width: 360px; }
+.ty-book h2 { text-wrap: balance; }
+.ty-book .ty-dl { margin-top: 1rem; }
+.ty-start, .ty-note { margin-top: 0.75rem; padding: 0.85rem 1.1rem; border-radius: 14px; background: var(--fn-green-tint); font-size: 1rem; line-height: 1.5; }
+.ty-start strong { color: var(--fn-green); }
+.ty-note { background: #FFF6DD; }
+.ty-note[hidden] { display: none; }
+.ty-steps { margin: 0.6rem 0 0; padding-left: 1.4rem; }
+.ty-steps li { padding: 0.25rem 0 0.25rem 0.2rem; line-height: 1.5; }
+.ty-small { margin-top: 0.5rem; color: var(--ink-secondary); font-size: 0.93rem; line-height: 1.5; }
+.ty-keep { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.8rem; }
+.ty-keep > * { display: flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 50px; padding: 0.5rem; border: 1px solid var(--border-warm); border-radius: 11px; background: #fff; color: var(--ink-primary); font-size: 0.95rem; font-weight: 700; text-decoration: none; }
+.ty-keep > *:hover { background: var(--bg-white-warm); }
+.ty-keep > :last-child { grid-column: 1 / -1; }
+.ty-home { margin-top: 0.75rem; padding: 0.75rem 0.9rem; border-radius: 11px; background: var(--fn-green-tint); font-size: 0.96rem; line-height: 1.5; }
+.ty-letter { display: flex; gap: 0.9rem; margin-top: 1.5rem; padding: 0 0.3rem; }
+.ty-letter img { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.ty-letter .ty-sign { margin-top: 0.4rem; font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; }
+.ty-letter .ty-small { margin-top: 0.2rem; }
+
+.fn-footer { max-width: 520px; margin: 0 auto; padding: 0.5rem 1.2rem 2rem; text-align: center; color: var(--ink-muted); font-size: 0.8rem; line-height: 1.5; }
+@media (min-width: 600px) { .fn-card { padding: 1.4rem 1.6rem 1.6rem; } .ty-card { padding: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .fn-yes { transition: none; } .fn-yes.is-busy::before { animation-duration: 2.4s; } }

@@ -91,6 +91,8 @@
     try {
       next = new URL(cfg.CHECKOUT_RETURN_URL || "upsell.html", window.location.href);
       new URLSearchParams(window.location.search).forEach(function (v, k) { if (!next.searchParams.has(k)) next.searchParams.set(k, v); });
+      // Which add-ons are in this order, so upsell.html never offers them again
+      next.searchParams.set("b", [withBump ? "sweet" : "", withXmas ? "xmas" : ""].filter(Boolean).join(" ") || "none");
     } catch (e) { next = null; }
 
     loadWhop().then(function () {

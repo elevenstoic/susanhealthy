@@ -3,41 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Thank you! Your book is on its way | Susan's Healthy World</title>
-  
-  <meta name="description" content="Thank you for your order from Susan's Healthy World.">
+  <title>Thank you! Your books are ready | Susan's Healthy World</title>
+  <meta name="description" content="Your order from Susan's Healthy World.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#2F4F3E">
+  <meta name="referrer" content="same-origin">
+  <meta name="theme-color" content="#F7F2E8">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="scripts/order.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
-  <link rel="stylesheet" href="styles/sections.css">
-  <noscript><style>[data-media] > img { opacity: 1; }</style></noscript>
-
+  <link rel="stylesheet" href="styles/funnel.css">
   <script src="config.js"></script>
 </head>
-<body>
-  <main id="main">
-    <section class="upsell-hero" aria-labelledby="ty-title">
-      <div class="container container--narrow" style="text-align:center">
-        <h1 id="ty-title">Your order is confirmed</h1>
-        <p class="lede">We've sent your download link to <strong>your email</strong>. Check your inbox (and spam) in a minute.</p>
+<body class="fn-page">
+  <main id="main" class="fn-wrap">
+    <header class="fn-top">
+      <p class="fn-kicker">Order confirmed</p>
+      <h1 class="ty-title" data-ty-title>Thank you. Your book is ready.</h1>
+      <p class="ty-sub" data-ty-sub>Getting your downloads ready...</p>
+    </header>
+
+    <p class="ty-note" role="status" data-ty-note hidden></p>
+    <section class="ty-card ty-buttons" data-ty-buttons aria-label="Your downloads" hidden></section>
+    <div data-ty-shelf></div>
+
+    <section class="ty-card" aria-labelledby="read-title">
+      <h2 id="read-title">📖 How to read your book</h2>
+      <ol class="ty-steps" data-ty-steps></ol>
+      <p class="ty-small" data-ty-steps-note></p>
+    </section>
+
+    <section class="ty-card" data-ty-keep aria-labelledby="keep-title" hidden>
+      <h2 id="keep-title">Keep this page</h2>
+      <p class="ty-small">This link opens your books any time, on any device. Save it once and you'll never lose them.</p>
+      <div class="ty-keep">
+        <button type="button" data-copy>🔗 <span>Copy link</span></button>
+        <a href="#" data-mail>✉️ <span>Email it to me</span></a>
+        <button type="button" data-home aria-expanded="false">📱 <span>Add to my Home Screen</span></button>
+      </div>
+      <p class="ty-home" data-home-help hidden></p>
+    </section>
+
+    <section class="ty-letter">
+      <img src="assets/images/susan-avatar.jpg" alt="Susan" width="64" height="64" loading="lazy">
+      <div>
+        <p>Thank you for trusting my kitchen. Cook one thing from it this week, and tell me how it went.</p>
+        <p class="ty-sign">Susan</p>
+        <p class="ty-small">Questions? Write to <a data-support-email href="#">support</a> and I'll help.</p>
       </div>
     </section>
   </main>
-  <footer class="footer upsell-footer">
-    <div class="container footer__inner">
-      <p class="footer__copy">© 2026 Susan's Healthy World. All rights reserved.</p>
-    </div>
+
+  <footer class="fn-footer">
+    <p>For culinary and educational purposes only, not medical advice. © 2026 Susan's Healthy World.</p>
   </footer>
+
   <script src="scripts/analytics.js" defer></script>
   <script src="scripts/main.js" defer></script>
+  <script src="scripts/funnel-offers.js" defer></script>
+  <script src="scripts/offer-api.js" defer></script>
+  <script src="scripts/downloads.js" defer></script>
 </body>
 </html>
