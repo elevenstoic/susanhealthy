@@ -42,4 +42,16 @@
   --space-5: 3rem;
   --space-6: 4.5rem;
   --section-pad: clamp(3.5rem, 8vw, 6rem);
+
+  /* Pages after the order (funnel.css) */
+  --fn-page: #FBF6EC;
+  --fn-red: #B8322A;
+  --fn-red-light: #CF4A3D;
+  --fn-red-dark: #8A211B;
+  --fn-tint: #FCEDE8;
+  --fn-line: #EDE5D8;
+  --fn-gold: #C9A961;
+  --fn-gold-text: #8A6420;
+  --fn-green: #3D6A2C;
+  --fn-green-tint: #EEF4EA;
 }

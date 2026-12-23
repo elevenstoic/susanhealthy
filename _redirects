@@ -7,3 +7,7 @@
 /p/*          https://susanshealthyworld.com/p/:splat  302
 /thanks       https://susanshealthyworld.com/thanks  302
 /free         https://susanshealthyworld.com/?utm_source=susanhealthy.com&utm_medium=shortlink&utm_campaign=free_book  302
+
+# Server code and notes are not pages
+/netlify/*    /index.html  404!
+/README.md    /index.html  302!
