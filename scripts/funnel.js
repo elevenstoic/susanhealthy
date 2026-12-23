@@ -151,7 +151,7 @@
     $("[data-yes-text]", card).textContent = on ? (text || "Adding it to your order...") : step.yes + " →";
     sureYes.disabled = sureNo.disabled = on;
     sureYes.classList.toggle("is-busy", on);
-    $("span", sureYes).textContent = on ? (text || "Adding it to your order...") : step.sure.yes + " →";
+    $("span", sureYes).textContent = on ? (text || "Adding it to your order...") : (step.sure || step).yes + " →";
   }
   function message(text) {
     var el = $("[data-msg]", card);
@@ -172,12 +172,13 @@
     ticker = setTimeout(tick, left % 1000 || 1000);
   }
 
-  /* ---------- "No thanks" asks once more ---------- */
+  /* ---------- "No thanks" asks once more, if the offer has a "sure" text ---------- */
   var sure = $("[data-sure]"), sureYes = $("[data-sure-yes]"), sureNo = $("[data-sure-no]");
 
   function askSure() {
     if (busy) return;
     var s = step.sure;
+    if (!s) { finish("no"); return; }
     $("[data-sure-title]").textContent = s.title;
     $("[data-sure-text]").textContent = s.text;
     $("[data-sure-name]").textContent = step.name;
