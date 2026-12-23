@@ -1,5 +1,5 @@
 /* Pages after the order: one-click offers (upsell.html) and downloads (thank-you.html). Colours: --fn-* in tokens.css.
-   The brand colour carries the page, red is kept for the timer, the pill, the free bonus and the button. */
+   The brand colour carries the page, red is kept for the timer, the pill, the price, the free bonus and the button. */
 .fn-page { background: var(--fn-page); }
 .fn-wrap { width: 100%; max-width: 520px; margin: 0 auto; padding: 1.1rem 0.9rem 2rem; }
 
@@ -57,7 +57,7 @@
 
 .fn-price { margin-bottom: 0.9rem; padding: 0.75rem; border: 1.5px solid var(--fn-gold); border-radius: 14px; background: #fff; }
 .fn-price__label { color: var(--fn-gold-text); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
-.fn-price__row { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 700; line-height: 1.15; color: var(--fn-brand); }
+.fn-price__row { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 700; line-height: 1.15; color: var(--fn-red); }
 .fn-price__row s { margin-left: 0.2rem; font-size: 1.25rem; font-weight: 500; color: var(--ink-muted); }
 .fn-price__sub { font-size: 0.88rem; font-weight: 600; color: var(--ink-secondary); }
 
