@@ -46,8 +46,16 @@
     return !next(d);
   }
 
+  // The texts of a step for this buyer: the first "vary" entry whose books they all have wins.
+  function textsFor(s) {
+    var mine = function (b) { return has(b) || F.steps.some(function (x) { return x.book === b && S.done[x.id] === "pending"; }); };
+    var v = (s.vary || []).filter(function (x) { return x.has.every(mine); })[0];
+    return Object.assign({}, s, v);
+  }
+
   function advance() {
     clearTimeout(ticker);
+    hideSure();
     var s = next(S.done);
     if (!s) { leave(); return; }
     // An add-on is only offered when we know that the buyer does not have it yet.
@@ -82,8 +90,8 @@
 
   function show(s) {
     step = s; busy = false;
-    var last = isLast(s), big = !s.after && !s.addon;
-    var head = last && s.last ? s.last : s;
+    var last = isLast(s), big = !s.after && !s.addon, t = textsFor(s);
+    var head = last && s.last ? s.last : t;
     if (!S.until[s.id]) { S.until[s.id] = Date.now() + s.minutes * 60000; Order.save(); }
 
     renderTop();
@@ -91,8 +99,8 @@
     card.innerHTML =
       '<p class="fn-timer" role="timer">' + CLOCK + '<span>This offer disappears in</span> <strong data-timer></strong></p>' +
       (s.pill ? '<p class="fn-pill">' + esc(s.pill) + "</p>" : "") +
-      '<h1 class="fn-title" tabindex="-1">' + esc(head.title) + " <em>" + esc(head.accent || s.accent) + "</em></h1>" +
-      (s.lede ? '<p class="fn-lede">' + esc(s.lede) + "</p>" : "") +
+      '<h1 class="fn-title" tabindex="-1">' + esc(head.title) + " <em>" + esc(head.accent || t.accent) + "</em></h1>" +
+      (t.lede ? '<p class="fn-lede">' + esc(t.lede) + "</p>" : "") +
       '<div class="fn-product">' + (s.ribbon ? '<p class="fn-ribbon">🎁 ' + esc(s.ribbon) + "</p>" : "") +
         '<img src="' + s.img.src + '" width="' + s.img.w + '" height="' + s.img.h + '" alt="' + esc(s.img.alt) + '"' + (s.img.w > 700 ? ' class="is-duo"' : "") + ">" +
         '<p class="fn-name">' + esc(s.name) + "</p>" + (s.tagline ? '<p class="fn-tagline">' + esc(s.tagline) + "</p>" : "") + "</div>" +
@@ -103,13 +111,13 @@
       '<p class="fn-msg" role="alert" data-msg hidden></p>' +
       '<button class="fn-yes" type="button" data-yes><span data-yes-text></span></button>' +
       '<p class="fn-fine" data-fine data-clarity-mask="true"></p>' +
-      '<button class="fn-no" type="button" data-no>' + esc(last && s.last ? s.last.no : s.no) + "</button>" +
+      '<button class="fn-no" type="button" data-no>' + esc(last && s.last ? s.last.no : t.no) + "</button>" +
       (s.note ? '<p class="fn-note">' + esc(s.note) + "</p>" : "");
     card.hidden = false;
     setBusy(false);
     renderFine();
     $("[data-yes]", card).addEventListener("click", yes);
-    $("[data-no]", card).addEventListener("click", function () { if (!busy) finish("no"); });
+    $("[data-no]", card).addEventListener("click", askSure);
     window.scrollTo(0, 0);
     if (Object.keys(S.done).length) $(".fn-title", card).focus({ preventScroll: true });
     A.track("offer_" + s.id + "_view");
@@ -126,13 +134,13 @@
   }
 
   function renderFine() {
-    var el = $("[data-fine]", card);
-    if (!el) return;
+    if (!step) return;
     var single = " It's a single payment: no subscription, nothing else is charged later.";
     var form = session && !(session.ok && session.oneClick);
-    el.textContent = form
+    var text = form
       ? "Next you enter your payment details. " + step.price + ", plus any sales tax, is charged one time." + single
       : "Tap once and your " + (session ? session.card : "payment method from this order") + " is charged " + step.price + ", plus any sales tax, one time, now." + single;
+    document.querySelectorAll("[data-fine]").forEach(function (el) { el.textContent = text; });
   }
 
   function setBusy(on, text) {
@@ -141,10 +149,14 @@
     btn.disabled = on; no.disabled = on;
     btn.classList.toggle("is-busy", on);
     $("[data-yes-text]", card).textContent = on ? (text || "Adding it to your order...") : step.yes + " →";
+    sureYes.disabled = sureNo.disabled = on;
+    sureYes.classList.toggle("is-busy", on);
+    $("span", sureYes).textContent = on ? (text || "Adding it to your order...") : step.sure.yes + " →";
   }
   function message(text) {
     var el = $("[data-msg]", card);
     el.textContent = text || ""; el.hidden = !text;
+    if (text) { hideSure(); el.scrollIntoView({ block: "center" }); }
   }
 
   function tick() {
@@ -154,10 +166,48 @@
     if (left <= 0 && !busy) { finish("expired"); return; }
     left = Math.max(0, left);
     var sec = Math.ceil(left / 1000);
-    $("[data-timer]", card).textContent = Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+    var clock = Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+    document.querySelectorAll("[data-timer]").forEach(function (el) { el.textContent = clock; });
     $(".fn-timer", card).classList.toggle("is-final", sec <= 60);
     ticker = setTimeout(tick, left % 1000 || 1000);
   }
+
+  /* ---------- "No thanks" asks once more ---------- */
+  var sure = $("[data-sure]"), sureYes = $("[data-sure-yes]"), sureNo = $("[data-sure-no]");
+
+  function askSure() {
+    if (busy) return;
+    var s = step.sure;
+    $("[data-sure-title]").textContent = s.title;
+    $("[data-sure-text]").textContent = s.text;
+    $("[data-sure-name]").textContent = step.name;
+    $("[data-sure-price]").textContent = step.price;
+    $("[data-sure-was]").textContent = step.was || "";
+    var img = $("[data-sure-img]");
+    img.src = step.img.src; img.width = step.img.w; img.height = step.img.h;
+    sureNo.textContent = s.no;
+    sure.hidden = false;
+    $("main").inert = true;
+    document.body.classList.add("fn-lock");
+    $(".fn-sure__panel").scrollTop = 0;
+    $("[data-sure-title]").focus({ preventScroll: true });
+    A.track("offer_" + step.id + "_sure_view");
+  }
+  function hideSure() {
+    if (sure.hidden) return;
+    sure.hidden = true;
+    $("main").inert = false;
+    document.body.classList.remove("fn-lock");
+  }
+  // Closing the window is not a "no": the buyer is back at the offer.
+  function closeSure() {
+    if (sure.hidden || busy) return;
+    hideSure();
+    $("[data-no]", card).focus({ preventScroll: true });
+  }
+  sureYes.addEventListener("click", function () { if (!busy) { A.track("offer_" + step.id + "_sure_yes"); yes(); } });
+  sureNo.addEventListener("click", function () { if (!busy) finish("no"); });
+  document.querySelectorAll("[data-sure-close]").forEach(function (el) { el.addEventListener("click", closeSure); });
 
   /* ---------- buying ---------- */
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
@@ -194,6 +244,7 @@
   }
 
   function bankStep(r) {
+    hideSure();
     setBusy(true, "Waiting for your bank...");
     return loadWhop().then(function () {
       return window.WhopElements().payments.handleNextAction({ clientSecret: r.clientSecret, returnUrl: backUrl() });
@@ -250,6 +301,7 @@
     S.form = { step: s.id, ts: Date.now() }; Order.save();
     loadWhop().then(function () {
       if (step !== s) return;
+      hideSure();
       $("[data-pay-name]").textContent = s.name;
       $("[data-pay-price]").textContent = s.price;
       $("#fn-whop").innerHTML = "";
@@ -281,7 +333,7 @@
     tick();
   }
   document.querySelectorAll("[data-pay-close]").forEach(function (el) { el.addEventListener("click", closeForm); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeForm(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeForm(); closeSure(); } });
 
   /* ---------- start ---------- */
   var skip = $("[data-skip]");

@@ -33,6 +33,23 @@
     <noscript><p class="fn-lede">Your download link is on its way to your email.</p></noscript>
   </main>
 
+  <div class="fn-sure" data-sure hidden role="dialog" aria-modal="true" aria-labelledby="fn-sure-title">
+    <div class="fn-pay__backdrop" data-sure-close></div>
+    <div class="fn-sure__panel">
+      <button class="fn-pay__close" type="button" data-sure-close aria-label="Back to the offer">×</button>
+      <p class="fn-sure__time">This offer disappears in <strong data-timer></strong></p>
+      <h2 id="fn-sure-title" data-sure-title tabindex="-1"></h2>
+      <p class="fn-sure__text" data-sure-text></p>
+      <div class="fn-sure__item">
+        <img data-sure-img alt="">
+        <div><p class="fn-sure__name" data-sure-name></p><p class="fn-sure__price"><span data-sure-price></span> <s data-sure-was></s></p></div>
+      </div>
+      <button class="fn-yes" type="button" data-sure-yes><span></span></button>
+      <p class="fn-fine" data-fine data-clarity-mask="true"></p>
+      <button class="fn-no" type="button" data-sure-no></button>
+    </div>
+  </div>
+
   <div class="fn-pay" data-pay hidden role="dialog" aria-modal="true" aria-labelledby="fn-pay-title">
     <div class="fn-pay__backdrop" data-pay-close></div>
     <div class="fn-pay__panel">
