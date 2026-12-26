@@ -35,9 +35,9 @@ window.SUSAN_CONFIG = {
   META_PIXEL_ID: "",
 
   // 5. Real Date-Based Holiday Sale Countdown
-  // Currently set to Dec 26, 2026 11:59:59 PM EST (-05:00).
+  // Currently set to Jan 1, 2027 11:59:59 PM EST (-05:00), New Year extension.
   // To extend through Jan 1 Holiday Sale, change to: "2027-01-01T23:59:59-05:00"
-  SALE_END_ISO: "2026-12-26T23:59:59-05:00",
+  SALE_END_ISO: "2027-01-01T23:59:59-05:00",
   SALE_EXPIRED_TEXT: "Holiday Sale: 50% off for a limited time ($14.99 instead of $29.99)",
 
   // 6. Support Email
