@@ -17,7 +17,7 @@ window.SUSAN_CONFIG = {
   WHOP_PLAN_XMAS: "plan_jmtCYpSajXH8H",        // $9 Christmas Without the Bloat
   WHOP_PLAN_BUNDLE_XMAS: "plan_Jwohbem5et1tD", // $23.99 Book + Christmas (config ch_szmU5uSJTsy74qW -> upsell.html)
   WHOP_PLAN_BUNDLE_ALL: "plan_2RW736gxg3W96",  // $30.99 Book + Sweet + Christmas (config ch_3NEativmAlbKYvH -> upsell.html)
-  XMAS_BUMP_END_ISO: "2026-12-25T23:59:59-05:00",
+  XMAS_BUMP_END_ISO: "2027-01-01T23:59:59-05:00",
   CHECKOUT_RETURN_URL: "upsell.html",     // where buyers land after paying (relative or full https URL)
 
   // Plain Whop checkout links (fallback if the embedded checkout cannot load)

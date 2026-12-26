@@ -27,7 +27,7 @@
 
   function money(n) { return "$" + n.toFixed(2); }
 
-  // The Christmas bump only shows once its combo plans exist and until Christmas Day ends.
+  // The Christmas bump only shows once its combo plans exist and until XMAS_BUMP_END_ISO (New Year).
   var xmasEnd = Date.parse(cfg.XMAS_BUMP_END_ISO || "");
   var xmasLive = !!xmas && A.isConfigured(cfg.WHOP_PLAN_BUNDLE_XMAS) && A.isConfigured(cfg.WHOP_PLAN_BUNDLE_ALL) &&
     !(xmasEnd && Date.now() > xmasEnd);
