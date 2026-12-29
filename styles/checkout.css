@@ -136,7 +136,7 @@
 .co-bump__price .co-tag { font-size: 0.66rem; padding: 0.2rem 0.5rem; }
 @media (max-width: 420px) { .co-bump__cover { width: 48px; } .co-product__cover { flex-basis: 72px; } }
 
-/* v3: real 6x9 product covers in the bumps + second (Christmas) bump */
+/* v3: real 6x9 product covers in the bumps + second ("Limited") bump */
 .co-bump__cover { aspect-ratio: 2 / 3; }
 .co-bump__cover > img { object-position: center; border-radius: 3px; }
 .co-bump + .co-bump { margin-top: 0.75rem; }
@@ -144,4 +144,4 @@
 .co-tag--limited { text-transform: uppercase; letter-spacing: 0.08em; }
 .co-tag--limited { background: var(--cta-terracotta-hover); }
 .co-limited { display: inline-flex; align-items: center; gap: 0.3rem; vertical-align: 0.1em; margin-right: 0.35rem; background: #C4473A; color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.22rem 0.6rem 0.22rem 0.5rem; border-radius: 999px; line-height: 1.2; white-space: nowrap; }
-.co-bump--xmas { border-color: #C4473A; }
+.co-bump--limited { border-color: #C4473A; }
