@@ -22,10 +22,5 @@ Look at the funnel without paying: open a deploy preview with `/upsell.html?rese
 
 ## Legal pages
 
-`impressum.html`, `privacy.html`, `terms.html` and `withdraw.html` are linked in the footer of every page. The withdrawal form collects the entries and opens a ready email to support; whoever answers support confirms the receipt (date and time) by email.
-The privacy policy names every provider the site uses. When one is added or removed, change it there too.
-
-## Legal pages
-
-`impressum.html`, `privacy.html`, `terms.html` and `withdraw.html` are linked in the footer of every page. The withdrawal form posts to `/api/withdraw`, which emails the confirmation through Resend and needs `RESEND_API_KEY` in Netlify. Without the key the page offers a ready email instead.
+`impressum.html`, `privacy.html`, `terms.html` and `withdraw.html` are linked in the footer of every page. The form on `/withdraw` opens a ready email to support; whoever answers support confirms the receipt (date and time) by email.
 The privacy policy names every provider the site uses. When one is added or removed, change it there too.
