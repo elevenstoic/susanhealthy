@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Withdraw from contract | Susan's Healthy World</title>
+  <meta name="description" content="Withdraw from a purchase at Susan&#x27;s Healthy World">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#F7F2E8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/legal.css">
+</head>
+<body class="lg-body">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="lg-header">
+    <a class="lg-brand" href="/"><img src="/assets/images/susan-avatar.jpg" alt="" width="40" height="40">Susan's Healthy World</a>
+  </header>
+
+  <main class="lg-main" id="main">
+    <h1>Withdraw from contract</h1>
+    <p>Consumers in the EU, the EEA and the UK can withdraw from a purchase within 14 days, without giving a reason. The details are in our <a href="/terms#withdrawal">withdrawal information</a>.</p>
+    <p>Fill in the form, check your entries and confirm. We then send you an email that confirms when we received your withdrawal.</p>
+
+    <form class="lg-form" data-withdraw novalidate>
+      <div data-step="1">
+        <label for="w-name">Your name</label>
+        <input id="w-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+        <label for="w-email">Email address for the confirmation</label>
+        <input id="w-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+        <label for="w-order">Which order?</label>
+        <input id="w-order" name="order" type="text" maxlength="200" aria-describedby="w-order-help" required>
+        <p class="lg-help" id="w-order-help">The order number, or the book and the date. For example: Susan's Healthy Recipe Book, bought on December 20</p>
+        <p class="lg-error" role="alert" data-error hidden></p>
+        <button class="btn btn--primary btn--block" type="submit">Continue</button>
+      </div>
+      <div data-step="2" hidden>
+        <h2 tabindex="-1" data-check-title>Please check and confirm</h2>
+        <p>I hereby withdraw from my contract for the following order.</p>
+        <dl class="lg-check">
+          <div><dt>Name</dt><dd data-show="name"></dd></div>
+          <div><dt>Email</dt><dd data-show="email"></dd></div>
+          <div><dt>Order</dt><dd data-show="order"></dd></div>
+        </dl>
+        <button class="btn btn--primary btn--block" type="button" data-confirm>Confirm withdrawal</button>
+        <button class="link-quiet" type="button" data-back>Change my entries</button>
+      </div>
+    </form>
+
+    <section class="lg-result" data-result tabindex="-1" hidden></section>
+
+    <noscript><p>The form needs JavaScript. You can also withdraw by email: <a href="mailto:support@susanhealthy.com">support@susanhealthy.com</a></p></noscript>
+    <p class="lg-help">You can also withdraw by email to <a href="mailto:support@susanhealthy.com">support@susanhealthy.com</a>, by phone at +49 160 5756059, or by letter to Richard Brunsch, Susan's Healthy World, Binswangersteig 32A, 12526 Berlin, Germany.</p>
+  </main>
+
+  <footer class="lg-footer">
+    <nav class="lg-links" aria-label="Legal">
+      <a href="/impressum">Impressum</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/withdraw"><strong>Withdraw from contract</strong></a>
+    </nav>
+    <p>© 2026 Susan's Healthy World.</p>
+  </footer>
+  <script>window.WITHDRAW_EMAIL = "support@susanhealthy.com";</script>
+  <script src="/scripts/withdraw.js" defer></script>
+</body>
+</html>

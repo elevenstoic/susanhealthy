@@ -19,3 +19,8 @@ They need the environment variable `WHOP_API_KEY` in Netlify (an account API key
 Without it the offers open Whop's payment form and the downloads page points to the email.
 
 Look at the funnel without paying: open a deploy preview with `/upsell.html?reset=1&demo=1` (`&step=sweet` jumps to one offer, `&b=sweet` pretends that book was already bought).
+
+## Legal pages
+
+`impressum.html`, `privacy.html`, `terms.html` and `withdraw.html` are linked in the footer of every page. The withdrawal form posts to `/api/withdraw`, which emails the confirmation through Resend and needs `RESEND_API_KEY` in Netlify. Without the key the page offers a ready email instead.
+The privacy policy names every provider the site uses. When one is added or removed, change it there too.
