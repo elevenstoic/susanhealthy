@@ -1,4 +1,4 @@
-/* Withdrawal form (/withdraw): enter, check, confirm. The server sends the confirmation email (/api/withdraw). */
+/* Withdrawal form (/withdraw): enter, check, confirm. Confirming opens a ready email to support. */
 (function () {
   "use strict";
   var form = document.querySelector("[data-withdraw]");
@@ -40,24 +40,20 @@
     result.hidden = false; result.focus();
   }
 
+  // The withdrawal goes out as an email from the customer, so the page never claims that we already have it.
   confirm.addEventListener("click", function () {
-    confirm.disabled = true; confirm.textContent = "Sending...";
-    fetch("/api/withdraw", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json(); })
-      .then(function (r) {
-        if (!r.ok) throw new Error(r.reason || "failed");
-        form.hidden = true;
-        show("We have received your withdrawal", ["Received on " + r.received + ".", "We have sent a confirmation to " + data.email + ". If you don't see it, please check your spam folder."]);
-      })
-      .catch(function () {
-        // Never claim a receipt that did not happen: offer the same statement as a ready email.
-        var a = document.createElement("a");
-        a.className = "btn btn--primary btn--block";
-        a.textContent = "Send my withdrawal by email";
-        a.href = "mailto:" + window.WITHDRAW_EMAIL + "?subject=" + encodeURIComponent("Withdrawal from contract") + "&body=" +
-          encodeURIComponent("I hereby withdraw from my contract for the following order.\n\nName: " + data.name + "\nEmail: " + data.email + "\nOrder: " + data.order);
-        show("The form could not be sent", ["Your withdrawal has not reached us yet. Please send it by email to " + window.WITHDRAW_EMAIL + ". The button opens an email with your entries.", a]);
-        confirm.disabled = false; confirm.textContent = "Confirm withdrawal";
-      });
+    var text = "I hereby withdraw from my contract for the following order.\n\nName: " + data.name + "\nEmail: " + data.email + "\nOrder: " + data.order;
+    var link = "mailto:" + window.WITHDRAW_EMAIL + "?subject=" + encodeURIComponent("Withdrawal from contract") + "&body=" + encodeURIComponent(text);
+    var a = document.createElement("a");
+    a.className = "btn btn--primary btn--block";
+    a.textContent = "Open the email again";
+    a.href = link;
+    var copy = document.createElement("span");
+    copy.className = "lg-copy";
+    copy.textContent = text;
+    form.hidden = true;
+    show("Last step: send the email", ["Your withdrawal is on its way to us once you send the email. We will confirm by email when we received it.", a,
+      "No email program opened? Send this text to " + window.WITHDRAW_EMAIL + ":", copy]);
+    window.location.href = link;
   });
 })();

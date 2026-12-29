@@ -22,6 +22,8 @@
 .lg-form .btn[disabled] { opacity: 0.6; cursor: default; }
 .lg-form h2, .lg-result h2 { margin-top: 0; }
 .lg-error { color: #B8322A; font-weight: 700; margin-top: 0.9rem; }
+
+.lg-copy { display: block; white-space: pre-line; overflow-wrap: anywhere; color: var(--ink-secondary); }
 .lg-check { margin-top: 1rem; }
 .lg-check div { padding: 0.5rem 0; border-top: 1px solid var(--border-warm); }
 .lg-check dt { font-size: 0.88rem; color: var(--ink-secondary); }
