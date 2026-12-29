@@ -10,13 +10,13 @@
 
   var cfg = window.SUSAN_CONFIG || {};
   var A = window.SusanAnalytics || { isConfigured: function () { return false; }, withUtms: function (u) { return u; }, track: function () {}, utms: {} };
-  var BOOK = 14.99, BUMP = 7.00, XMAS = 9.00;
+  var BOOK = 14.99, BUMP = 7.00, WINTER = 9.00;
 
   var bump = document.querySelector('[data-bump="sweet"]');
-  var xmas = document.querySelector('[data-bump="xmas"]');
-  var xmasCard = document.querySelector("[data-bump-xmas]");
+  var winter = document.querySelector('[data-bump="winter"]');
+  var winterCard = document.querySelector("[data-bump-winter]");
   var bumpLine = document.querySelector('[data-bump-line="sweet"]');
-  var xmasLine = document.querySelector('[data-bump-line="xmas"]');
+  var winterLine = document.querySelector('[data-bump-line="winter"]');
   var totalEl = document.querySelector("[data-total]");
   var mountEl = document.getElementById("whop-checkout");
   var fallback = document.querySelector("[data-fallback]");
@@ -27,20 +27,20 @@
 
   function money(n) { return "$" + n.toFixed(2); }
 
-  // The Christmas bump only shows once its combo plans exist and until XMAS_BUMP_END_ISO (New Year).
-  var xmasEnd = Date.parse(cfg.XMAS_BUMP_END_ISO || "");
-  var xmasLive = !!xmas && A.isConfigured(cfg.WHOP_PLAN_BUNDLE_XMAS) && A.isConfigured(cfg.WHOP_PLAN_BUNDLE_ALL) &&
-    !(xmasEnd && Date.now() > xmasEnd);
-  if (xmasCard) xmasCard.hidden = !xmasLive;
-  if (!xmasLive && xmas) xmas.checked = false;
+  // The Winter Kitchen bump only shows once its combo plans exist and until WINTER_BUMP_END_ISO (New Year).
+  var winterEnd = Date.parse(cfg.WINTER_BUMP_END_ISO || "");
+  var winterLive = !!winter && A.isConfigured(cfg.WHOP_PLAN_BUNDLE_WINTER) && A.isConfigured(cfg.WHOP_PLAN_BUNDLE_ALL) &&
+    !(winterEnd && Date.now() > winterEnd);
+  if (winterCard) winterCard.hidden = !winterLive;
+  if (!winterLive && winter) winter.checked = false;
 
   function sweetOn() { return !!(bump && bump.checked); }
-  function xmasOn() { return !!(xmasLive && xmas && xmas.checked); }
+  function winterOn() { return !!(winterLive && winter && winter.checked); }
 
   function renderTotals() {
     if (bumpLine) bumpLine.hidden = !sweetOn();
-    if (xmasLine) xmasLine.hidden = !xmasOn();
-    if (totalEl) totalEl.textContent = money(BOOK + (sweetOn() ? BUMP : 0) + (xmasOn() ? XMAS : 0));
+    if (winterLine) winterLine.hidden = !winterOn();
+    if (totalEl) totalEl.textContent = money(BOOK + (sweetOn() ? BUMP : 0) + (winterOn() ? WINTER : 0));
   }
 
   function showFallback(reason) {
@@ -74,16 +74,16 @@
 
   function mount() {
     if (!A.isConfigured(cfg.WHOP_PLAN_BOOK)) { showFallback("WHOP_PLAN_BOOK not set in config.js"); return; }
-    var withBump = sweetOn(), withXmas = xmasOn();
+    var withBump = sweetOn(), withWinter = winterOn();
     // One combined plan per selection (Whop refuses multi-plan carts in the embed).
-    var key = withBump && withXmas ? "WHOP_PLAN_BUNDLE_ALL" : withXmas ? "WHOP_PLAN_BUNDLE_XMAS" : withBump ? "WHOP_PLAN_BUNDLE" : "WHOP_PLAN_BOOK";
+    var key = withBump && withWinter ? "WHOP_PLAN_BUNDLE_ALL" : withWinter ? "WHOP_PLAN_BUNDLE_WINTER" : withBump ? "WHOP_PLAN_BUNDLE" : "WHOP_PLAN_BOOK";
     // Prefer the matching Whop checkout configuration: it carries redirect_url = upsell.html,
     // so even a buyer whom Whop moves to whop.com (e.g. to sign in) still lands on the upsell.
-    var cfgKey = { WHOP_PLAN_BOOK: "WHOP_CHECKOUT_CONFIG_BOOK", WHOP_PLAN_BUNDLE: "WHOP_CHECKOUT_CONFIG_BUNDLE", WHOP_PLAN_BUNDLE_XMAS: "WHOP_CHECKOUT_CONFIG_BUNDLE_XMAS", WHOP_PLAN_BUNDLE_ALL: "WHOP_CHECKOUT_CONFIG_BUNDLE_ALL" }[key];
+    var cfgKey = { WHOP_PLAN_BOOK: "WHOP_CHECKOUT_CONFIG_BOOK", WHOP_PLAN_BUNDLE: "WHOP_CHECKOUT_CONFIG_BUNDLE", WHOP_PLAN_BUNDLE_WINTER: "WHOP_CHECKOUT_CONFIG_BUNDLE_WINTER", WHOP_PLAN_BUNDLE_ALL: "WHOP_CHECKOUT_CONFIG_BUNDLE_ALL" }[key];
     var purchase;
     if (A.isConfigured(cfg[key]) && A.isConfigured(cfg[cfgKey])) purchase = { checkoutConfiguration: cfg[cfgKey].trim() };
     else if (A.isConfigured(cfg[key])) purchase = { plan: cfg[key].trim() };
-    else if (withBump && !withXmas && A.isConfigured(cfg.WHOP_PLAN_BUMP)) purchase = { items: [{ plan: cfg.WHOP_PLAN_BOOK.trim() }, { plan: cfg.WHOP_PLAN_BUMP.trim() }] };
+    else if (withBump && !withWinter && A.isConfigured(cfg.WHOP_PLAN_BUMP)) purchase = { items: [{ plan: cfg.WHOP_PLAN_BOOK.trim() }, { plan: cfg.WHOP_PLAN_BUMP.trim() }] };
     else purchase = { plan: cfg.WHOP_PLAN_BOOK.trim() };
 
     // Where every buyer goes next: the one-time upsell, with the visit's UTMs carried over.
@@ -92,7 +92,7 @@
       next = new URL(cfg.CHECKOUT_RETURN_URL || "upsell.html", window.location.href);
       new URLSearchParams(window.location.search).forEach(function (v, k) { if (!next.searchParams.has(k)) next.searchParams.set(k, v); });
       // Which add-ons are in this order, so upsell.html never offers them again
-      next.searchParams.set("b", [withBump ? "sweet" : "", withXmas ? "xmas" : ""].filter(Boolean).join(" ") || "none");
+      next.searchParams.set("b", [withBump ? "sweet" : "", withWinter ? "winter" : ""].filter(Boolean).join(" ") || "none");
     } catch (e) { next = null; }
 
     loadWhop().then(function () {
@@ -103,7 +103,7 @@
         items: purchase.items,
         checkoutConfiguration: purchase.checkoutConfiguration,
         attribution: attribution(),
-        metadata: { bump: [withBump ? "sweet_without_the_bloat" : "", withXmas ? "christmas_without_the_bloat" : ""].filter(Boolean).join("+") || "none" },
+        metadata: { bump: [withBump ? "sweet_without_the_bloat" : "", withWinter ? "susans_winter_kitchen" : ""].filter(Boolean).join("+") || "none" },
         locale: "en",
         onComplete: function (payload) {
           A.track("checkout_complete");
@@ -123,7 +123,7 @@
     }).catch(function (err) { showFallback(err && err.message); });
   }
 
-  [[bump, "order_bump"], [xmas, "order_bump_xmas"]].forEach(function (pair) {
+  [[bump, "order_bump"], [winter, "order_bump_winter"]].forEach(function (pair) {
     var box = pair[0];
     if (!box) return;
     box.addEventListener("change", function () {

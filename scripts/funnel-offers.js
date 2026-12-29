@@ -16,6 +16,7 @@
   var IMG = "assets/images/";
   var PLAN = { src: IMG + "offer-plan-duo.webp", w: 1040, h: 887, alt: "The 30-Day Happy Gut Meal Plan with a printable Fridge Door Sheet" };
   var SWEET = { src: IMG + "book3d-sweet.webp", w: 520, h: 733, alt: "Sweet Without the Bloat, the dessert book" };
+  var WINTER = { src: IMG + "book3d-winter.webp", w: 520, h: 733, alt: "Susan's Winter Kitchen, the soup and stew book" };
   var XMAS = { src: IMG + "book3d-xmas.webp", w: 520, h: 733, alt: "Christmas Without the Bloat, the holiday book" };
   var LAST_NO = "No thanks, take me to my downloads";
 
@@ -38,7 +39,7 @@
         ],
         yes: "Yes! Add the Meal Plan for $24.99", no: "No thanks, continue to my book",
         note: "This price is only shown right after your order.",
-        vary: [["sweet"], ["xmas"]].map(function (has) {
+        vary: [["sweet"], ["winter"]].map(function (has) {
           return { has: has, no: "No thanks, continue to my books",
             lede: "Your books give you the recipes. This plan tells you what to buy, what to prep on Sunday and what to eat every night, so the recipes you just got end up on your table." };
         }),
@@ -70,9 +71,9 @@
         ],
         yes: "Yes! Add my dessert book for $7", no: "No thanks, no desserts for me",
         vary: [
-          { has: ["plan", "xmas"], title: "Your month and Christmas are planned." },
+          { has: ["plan", "winter"], title: "Your month and the cold nights are planned." },
           { has: ["plan"], title: "Your meals are planned." },
-          { has: ["xmas"], title: "Your Christmas is covered.", accent: "What about something sweet for every other day?" }
+          { has: ["winter"], title: "The cold nights are covered.", accent: "What about something sweet after the soup?" }
         ]
       },
       {
@@ -84,26 +85,26 @@
         last: { title: "One last thing.", no: LAST_NO }
       },
       {
-        id: "xmas", book: "xmas", addon: true, ends: cfg.XMAS_BUMP_END_ISO, minutes: 4, price: "$9", was: "$19", checkout: "ch_JYasuoD0wYdjEuQ",
-        title: "Cooking this Christmas?", accent: "Enjoy it without the bloat.",
-        img: XMAS, name: "Christmas Without the Bloat: 20 recipes",
+        id: "winter", book: "winter", addon: true, ends: cfg.WINTER_BUMP_END_ISO, minutes: 4, price: "$9", was: "$19", checkout: "ch_GaNXlL1EoZg0WdX",
+        title: "Cold and dark outside?", accent: "Put a warm pot on the table.",
+        img: WINTER, name: "Susan's Winter Kitchen: 20 recipes",
         bullets: [
-          { t: "20 holiday recipes", d: "From the first glass to the last cookie. No white flour, no refined sugar." },
-          { t: "The Christmas Day Timeline", d: "What to do and when, so you sit at the table too." },
-          { t: "The full shopping list", d: "One trip and you're ready." }
+          { t: "20 soups, stews and warm drinks", d: "No wheat flour, no refined sugar." },
+          { t: "One pot, cook once, eat twice", d: "With a Freezer Guide on page 31." },
+          { t: "Start with the beef stew on page 18", d: "Then the real hot chocolate on page 24." }
         ],
-        yes: "Yes! Add my Christmas book for $9", no: "No thanks, my menu is set",
+        yes: "Yes! Add my Winter book for $9", no: "No thanks, I'm warm enough",
         vary: [
-          { has: ["plan", "sweet"], title: "Your meals and desserts are covered.", accent: "Now enjoy Christmas without the bloat." },
-          { has: ["plan"], title: "Your everyday meals are planned.", accent: "Now enjoy Christmas without the bloat." },
-          { has: ["sweet"], title: "You've got dinner and dessert.", accent: "Now enjoy Christmas without the bloat." }
+          { has: ["plan", "sweet"], title: "Your meals and desserts are covered.", accent: "Now a warm pot for the cold nights." },
+          { has: ["plan"], title: "Your everyday meals are planned.", accent: "Now a warm pot for the cold nights." },
+          { has: ["sweet"], title: "You've got dinner and dessert.", accent: "Now a warm pot for the cold nights." }
         ]
       },
       {
-        id: "xmas_down", book: "xmas", addon: true, after: "xmas", ends: cfg.XMAS_BUMP_END_ISO, minutes: 2, price: "$5.99", was: "$9", checkout: "ch_par1gStcxiPYmKo",
-        title: "One last thing.", accent: "The Christmas book for $5.99.",
-        img: XMAS, name: "Christmas Without the Bloat: 20 recipes",
-        bullets: [{ t: "20 holiday recipes", d: "With the timeline and the full shopping list." }],
+        id: "winter_down", book: "winter", addon: true, after: "winter", ends: cfg.WINTER_BUMP_END_ISO, minutes: 2, price: "$5.99", was: "$9", checkout: "ch_edSZ90FAa5cVzaS",
+        title: "One last thing.", accent: "The Winter book for $5.99.",
+        img: WINTER, name: "Susan's Winter Kitchen: 20 recipes",
+        bullets: [{ t: "20 soups, stews and warm drinks", d: "One pot, and most of it freezes." }],
         yes: "Yes! Add it for $5.99", no: LAST_NO
       }
     ],
@@ -117,6 +118,9 @@
         start: "Start with Week 1: the shopping list on page 10, then the Prep Sunday. On Monday your week is ready." },
       { book: "sweet", name: "Sweet Without the Bloat", sub: "25 desserts", img: SWEET.src, w: 520, h: 733,
         start: "Start with the Banana Nice Cream on page 6. Then the Sweet Potato Brownies on page 16." },
+      { book: "winter", name: "Susan's Winter Kitchen", sub: "20 recipes", img: WINTER.src, w: 520, h: 733,
+        start: "Start with the Slow Beef and Root Vegetable Stew on page 18. Then the real hot chocolate on page 24." },
+      // No longer sold, still shown to everyone who bought it
       { book: "xmas", name: "Christmas Without the Bloat", sub: "20 recipes", img: XMAS.src, w: 520, h: 733,
         start: "Start with the Christmas Day Timeline on page 29 and the shopping list on page 30." }
     ]

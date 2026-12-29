@@ -9,8 +9,12 @@ export const FUNNEL = "susan-post-purchase";
 export const PRODUCTS = {
   prod_BnQVoPcEs7xPD: ["book"],
   prod_UvtYBDVj5bSYT: ["book", "sweet"],
+  // Christmas is no longer sold; kept so its buyers still get their downloads
   prod_3UUWbxQSQxHCo: ["book", "xmas"],
   prod_DFpsk0N8PHSE1: ["book", "sweet", "xmas"],
+  prod_yYoUu1UMob56q: ["book", "winter"],
+  prod_ZCKbD0eGomKXP: ["book", "sweet", "winter"],
+  prod_7KwnoXvY1U5ZJ: ["winter"],
   prod_pxMVwJhQAnIGU: ["sweet"],
   prod_scmyHFXMu82rp: ["xmas"],
   prod_LfiCaxfMPaFQB: ["plan"]
@@ -22,8 +26,8 @@ export const OFFERS = {
   plan_down: { book: "plan", plan: "plan_VH6QReGZepqL2" },   // $17.99
   sweet: { book: "sweet", plan: "plan_T9aoDNOgkjppB" },      // $7
   sweet_down: { book: "sweet", plan: "plan_cerJNywfURGGc" }, // $4.99
-  xmas: { book: "xmas", plan: "plan_jmtCYpSajXH8H" },        // $9
-  xmas_down: { book: "xmas", plan: "plan_tXTc2GISRr5sF" }    // $5.99
+  winter: { book: "winter", plan: "plan_Yc2fxzUQWqTUQ" },        // $9
+  winter_down: { book: "winter", plan: "plan_QTWdEQjjx3XM6" }    // $5.99
 };
 
 // Book -> Whop course lesson that holds the PDF
@@ -31,5 +35,6 @@ export const LESSONS = {
   book: "lesn_rwOb2m4T4gtdk",
   sweet: "lesn_qZ9GM6g80QAMC",
   plan: "lesn_rzNRd6IOLR1AH",
+  winter: "lesn_BrZ8vEmR5ZG8j",
   xmas: "lesn_g0bgba7wo1zAS"
 };
