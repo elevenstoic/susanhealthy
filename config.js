@@ -18,7 +18,7 @@ window.SUSAN_CONFIG = {
   WHOP_PLAN_WINTER: "plan_Yc2fxzUQWqTUQ",        // $9 Susan's Winter Kitchen
   WHOP_PLAN_BUNDLE_WINTER: "plan_uK7bTtq7Bey7U", // $23.99 Book + Winter (config ch_h6JWpZUieeG8EX7 -> upsell.html)
   WHOP_PLAN_BUNDLE_ALL: "plan_1tQsZ5YRAAovo",    // $30.99 Book + Sweet + Winter (config ch_zv5smyKDIIMRy0e -> upsell.html)
-  WINTER_BUMP_END_ISO: "2027-01-01T23:59:59-05:00",
+  get WINTER_BUMP_END_ISO() { return this.currentEnd(); },
   CHECKOUT_RETURN_URL: "upsell.html",     // where buyers land after paying (relative or full https URL)
 
   // Plain Whop checkout links (fallback if the embedded checkout cannot load)
@@ -36,9 +36,15 @@ window.SUSAN_CONFIG = {
   META_PIXEL_ID: "",
 
   // 5. Real Date-Based Holiday Sale Countdown
-  // Currently set to Jan 1, 2027 11:59:59 PM EST (-05:00), New Year extension.
-  // To extend through Jan 1 Holiday Sale, change to: "2027-01-01T23:59:59-05:00"
-  SALE_END_ISO: "2027-01-01T23:59:59-05:00",
+  // End of the special: Jan 1, 2027 11:59:59 PM EST. When that moment passes, the special goes on once,
+  // by itself, until Jan 6, 2027 11:59:59 PM EST (Richard, Dec 30, 2026). Prices stay the same.
+  // Countdown, dates on the pages, Winter Kitchen in the checkout and after the order all follow.
+  SPECIAL_ENDS: ["2027-01-01T23:59:59-05:00", "2027-01-06T23:59:59-05:00"],
+  currentEnd: function () {
+    var e = this.SPECIAL_ENDS;
+    return Date.now() < Date.parse(e[0]) ? e[0] : e[1];
+  },
+  get SALE_END_ISO() { return this.currentEnd(); },
   SALE_EXPIRED_TEXT: "Holiday Sale: 50% off for a limited time ($14.99 instead of $29.99)",
 
   // 6. Support Email

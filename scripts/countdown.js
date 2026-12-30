@@ -7,13 +7,10 @@
 
   var cfg = window.SUSAN_CONFIG || {};
   var saleEnd = Date.parse(cfg.SALE_END_ISO || "");
-  // Keep the "Regular price ... after <date>" note in sync with SALE_END_ISO.
+  // The date in the note comes from [data-end-date] (main.js).
   var note = document.querySelector("[data-sale-note]");
   if (note && saleEnd) {
     if (Date.now() > saleEnd) note.hidden = true;
-    else {
-      try { note.textContent = "Regular price $29.99 after " + new Date(saleEnd).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" }); } catch (e) {}
-    }
   }
   var wrap = document.querySelector("[data-countdown-wrap]");
   if (!wrap) return;
@@ -41,6 +38,7 @@
   }
 
   function tick() {
+    end = Date.parse(cfg.SALE_END_ISO || ""); // moves on by itself when the special is extended
     var diff = end - Date.now();
     if (!(diff > 0)) { showExpired(); return; }
     var total = Math.floor(diff / 1000);
