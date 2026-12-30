@@ -85,7 +85,7 @@
         last: { title: "One last thing.", no: LAST_NO }
       },
       {
-        id: "winter", book: "winter", addon: true, ends: cfg.WINTER_BUMP_END_ISO, minutes: 4, price: "$9", was: "$19", checkout: "ch_GaNXlL1EoZg0WdX",
+        id: "winter", book: "winter", addon: true, get ends() { return cfg.WINTER_BUMP_END_ISO; }, minutes: 4, price: "$9", was: "$19", checkout: "ch_GaNXlL1EoZg0WdX",
         title: "Cold and dark outside?", accent: "Put a warm pot on the table.",
         img: WINTER, name: "Susan's Winter Kitchen: 20 recipes",
         bullets: [
@@ -101,7 +101,7 @@
         ]
       },
       {
-        id: "winter_down", book: "winter", addon: true, after: "winter", ends: cfg.WINTER_BUMP_END_ISO, minutes: 2, price: "$5.99", was: "$9", checkout: "ch_edSZ90FAa5cVzaS",
+        id: "winter_down", book: "winter", addon: true, after: "winter", get ends() { return cfg.WINTER_BUMP_END_ISO; }, minutes: 2, price: "$5.99", was: "$9", checkout: "ch_edSZ90FAa5cVzaS",
         title: "One last thing.", accent: "The Winter book for $5.99.",
         img: WINTER, name: "Susan's Winter Kitchen: 20 recipes",
         bullets: [{ t: "20 soups, stews and warm drinks", d: "One pot, and most of it freezes." }],

@@ -26,6 +26,18 @@
     img.addEventListener("error", missing);
   });
 
+  /* ---------- End date of the special ("Jan 1"), always the one the countdown runs to ---------- */
+  function showEndDate() {
+    var end = new Date(cfg.SALE_END_ISO || "");
+    if (isNaN(end)) return;
+    var text = end.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
+    document.querySelectorAll("[data-end-date]").forEach(function (el) { if (el.textContent !== text) el.textContent = text; });
+  }
+  if (document.querySelector("[data-end-date]")) {
+    showEndDate();
+    setInterval(showEndDate, 1000);
+  }
+
   /* ---------- Support email ---------- */
   var email = cfg.SUPPORT_EMAIL || "";
   document.querySelectorAll("[data-support-email]").forEach(function (a) {
